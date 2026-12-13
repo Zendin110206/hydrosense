@@ -1,0 +1,22 @@
+# Device credentials
+rahasia.h
+
+# Arduino build output
+build/
+*.bin
+*.elf
+*.map
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python caches
+__pycache__/
+*.py[cod]
