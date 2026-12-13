@@ -57,6 +57,19 @@ jobs:
           sketch-paths: |
             - firmware/HydroSense
             - firmware/uji_perangkat
+            - simulation/wokwi/sketch
+
+  wokwi-sync:
+    name: Wokwi sketch in sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Compare the Wokwi sketch with the firmware
+        run: python3 tools/buat_sketch_wokwi.py --check
 
   pr-title:
     name: Pull request title
