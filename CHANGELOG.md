@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to HydroSense are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- ESP32 firmware: four sensors with fault detection, four status levels, circulation and refill pump control with safety rules in every mode, LCD, LEDs and buzzer, MQTT data with commands and replies, Telegram alerts, and Google Sheets logging.
+- On-site hardware test sketch with a serial menu.
+- Google Apps Script receiver for Google Sheets.
+- Wokwi simulation, with a script that builds the simulation sketch from the firmware.
+- Documentation in English and Indonesian: hardware, getting started, architecture, MQTT contract, calibration, and testing.
+- CI that compiles every sketch for two ESP32 boards with pinned versions, keeps the Wokwi sketch in sync, and checks pull request titles.
+
+[Unreleased]: https://github.com/Zendin110206/hydrosense/commits/main
