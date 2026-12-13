@@ -73,7 +73,7 @@ CI menjalankan skrip yang sama dengan `--check` dan gagal jika sketch-nya tertin
 
 ## Dokumen
 
-Setiap dokumen punya file bahasa Inggris (`nama.md`) dan kembaran bahasa Indonesia (`nama.id.md`) dengan struktur dan isi yang sama. Perbarui keduanya di pull request yang sama. Setiap pernyataan status diberi tanggal dan menyebut cara memastikannya: di-compile, disimulasikan, atau diuji di alat asli.
+Setiap dokumen punya file bahasa Inggris (`nama.md`) dan kembaran bahasa Indonesia (`nama.id.md`) dengan struktur dan isi yang sama. Diagram mengikuti aturan yang sama: `docs/images/nama.webp` (label bahasa Inggris) dan `nama.id.webp` (label bahasa Indonesia); tangkapan layar keluaran program yang asli tetap apa adanya. Perbarui keduanya di pull request yang sama. Setiap pernyataan status diberi tanggal dan menyebut cara memastikannya: di-compile, disimulasikan, atau diuji di alat asli.
 
 ## Rahasia
 

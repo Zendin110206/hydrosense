@@ -8,8 +8,6 @@ How the firmware is organized and what it does, second by second.
 
 ![Block diagram: inputs, ESP32, outputs and cloud services](images/overview.webp)
 
-*The block diagram shows one 2-channel relay module. The build uses two single-channel relay modules, on GPIO 23 and 25.*
-
 ## Data flow
 
 Sensors → ESP32, which checks the readings, decides one status and controls the pumps → local indicators (LCD, LEDs, buzzer) and the network (MQTT to the website, Telegram, Google Sheets).

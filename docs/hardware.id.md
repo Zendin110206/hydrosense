@@ -8,9 +8,9 @@ Komponen, susunan pin ESP32, jalur daya, dan header pada papan yang sudah disold
 
 ## Rak
 
-![Desain 3D rak NFT dua tingkat dengan tandon, sensor, dan panel elektronik](images/rack.webp)
+![Desain 3D rak NFT dua tingkat dengan tandon, sensor, dan panel elektronik](images/rack.id.webp)
 
-![Tampak depan, samping, atas, dan isometrik desain 3D](images/views.webp)
+![Tampak depan, samping, atas, dan isometrik desain 3D](images/views.id.webp)
 
 Gambar di atas adalah render desain, bukan foto.
 
@@ -46,7 +46,7 @@ Setiap pompa butuh kanal relay sendiri, jadi rancangan memakai dua modul 1-chann
 
 Pin diambil dari `firmware/HydroSense/konfigurasi.h`, sama dengan Gambar 5.2 proposal dan papan yang sudah disolder.
 
-![Susunan pin ESP32](images/pins.webp)
+![Susunan pin ESP32](images/pins.id.webp)
 
 | Komponen | Sinyal | GPIO ESP32 | Header papan |
 |---|---|---|---|
@@ -86,9 +86,9 @@ Semua titik GND disatukan.
 
 Papan berupa PCB lubang berukuran 52 × 32 lubang. Komponen dicolokkan ke header dengan kabel jumper. Urutan pin di bawah mengikuti tulisan pada gambar papan, dari atas ke bawah.
 
-![Tata letak papan dengan header H1–H10 dan J1](images/pcb.webp)
+![Tata letak papan dengan header H1–H10 dan J1](images/pcb.id.webp)
 
-*Gambar menulis C1 sebagai "100pF", padahal C1 adalah kapasitor elektrolit 100 µF. Kaki + ke 5 V dan kaki − (sisi bergaris) ke GND; jika terbalik, kapasitor bisa rusak.*
+*C1 adalah kapasitor elektrolit 100 µF. Kaki + ke 5 V dan kaki − (sisi bergaris) ke GND; jika terbalik, kapasitor bisa rusak.*
 
 | Header | Komponen | Pin (atas ke bawah) | Daya |
 |---|---|---|---|

@@ -12,9 +12,7 @@ HydroSense memantau tandon nutrisi pada rak NFT (nutrient film technique) dua ti
 
 HydroSense tidak mengukur pH; tim mengecek pH dan menambah nutrisi secara manual.
 
-![Blok diagram: sensor, ESP32, keluaran, dan layanan cloud](docs/images/overview.webp)
-
-*Diagram menggambar satu modul relay 2-channel. Alat yang dirakit memakai dua modul 1-channel, di GPIO 23 dan 25.*
+![Blok diagram: sensor, ESP32, keluaran, dan layanan cloud](docs/images/overview.id.webp)
 
 ## Fitur
 

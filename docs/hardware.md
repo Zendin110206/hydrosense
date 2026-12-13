@@ -88,7 +88,7 @@ The board is a perforated board of 52 × 32 holes. The parts plug into its heade
 
 ![Board layout with headers H1–H10 and J1](images/pcb.webp)
 
-*The drawing labels C1 as "100pF", but C1 is a 100 µF electrolytic capacitor. Its + lead goes to 5 V and its striped − lead to GND; reversed, it can be damaged.*
+*C1 is a 100 µF electrolytic capacitor. Its + lead goes to 5 V and its striped − lead to GND; reversed, it can be damaged.*
 
 | Header | Part | Pins (top to bottom) | Supply |
 |---|---|---|---|

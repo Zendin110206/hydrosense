@@ -73,7 +73,7 @@ CI runs the same script with `--check` and fails when the sketch is out of date.
 
 ## Documents
 
-Every document has an English file (`name.md`) and an Indonesian twin (`name.id.md`) with the same structure and meaning. Update both in the same pull request. A status statement carries a date and says how it was verified: compiled, simulated, or tested on hardware.
+Every document has an English file (`name.md`) and an Indonesian twin (`name.id.md`) with the same structure and meaning. Diagrams follow the same rule: `docs/images/name.webp` (English labels) and `name.id.webp` (Indonesian labels); screenshots of real program output stay as they are. Update both in the same pull request. A status statement carries a date and says how it was verified: compiled, simulated, or tested on hardware.
 
 ## Secrets
 

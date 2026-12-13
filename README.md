@@ -14,8 +14,6 @@ HydroSense does not measure pH; the team checks pH and adds nutrients by hand.
 
 ![Block diagram: sensors, ESP32, outputs and cloud services](docs/images/overview.webp)
 
-*The diagram shows one 2-channel relay module. The build uses two single-channel modules, on GPIO 23 and 25.*
-
 ## Features
 
 - **Measurements:** nutrient concentration (TDS in ppm, corrected for water temperature), water temperature, tank level, air temperature and humidity.
