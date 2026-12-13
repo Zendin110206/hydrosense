@@ -6,9 +6,7 @@ Bagaimana firmware disusun dan apa yang dikerjakannya dari detik ke detik.
 
 **Status (13 Desember 2026):** perilaku di bawah ini diambil dari kode di `firmware/HydroSense/` dan sudah dicek di simulasi Wokwi ([pengujian](testing.id.md)). Perilaku ini belum diuji di alat asli.
 
-![Blok diagram: masukan, ESP32, keluaran, dan layanan cloud](images/overview.webp)
-
-*Blok diagram menggambar satu modul relay 2-channel. Alat yang dirakit memakai dua modul relay 1-channel, di GPIO 23 dan 25.*
+![Blok diagram: masukan, ESP32, keluaran, dan layanan cloud](images/overview.id.webp)
 
 ## Alur data
 
@@ -53,7 +51,7 @@ Firmware adalah satu sketch Arduino yang dibagi menjadi beberapa tab. Arduino ID
 
 LCD menampilkan tiga halaman bergantian: TDS, suhu air, level, dan status (atau `SENSOR ERROR` dan `Cek <sensor>`); suhu udara, kelembapan, dan keadaan WiFi/MQTT; kedua pompa beserta mode-nya.
 
-![Flowchart program utama](images/main-loop.webp)
+![Flowchart program utama](images/main-loop.id.webp)
 
 ## Membaca sensor
 
@@ -93,7 +91,7 @@ Setiap pompa punya mode: Auto, On, atau Off. Saat menyala, kedua pompa dalam mod
 - Jika tidak terkunci, pompa menyala pada mode Auto maupun On; mode Off selalu mematikannya. Untuk pompa ini, mode On dan Auto pada praktiknya sama.
 - Pompa selalu mati jika sensor level tidak bisa dipercaya.
 
-![Flowchart pompa sirkulasi](images/circulation.webp)
+![Flowchart pompa sirkulasi](images/circulation.id.webp)
 
 **Pompa isi ulang** (memindahkan air dari tandon cadangan):
 
@@ -101,7 +99,7 @@ Setiap pompa punya mode: Auto, On, atau Off. Saat menyala, kedua pompa dalam mod
 - Selama siklus, air harus naik minimal 2 cm dalam setiap jendela 90 detik, dan satu siklus paling lama 10 menit. Jika tidak, pompa dimatikan dan alarm **ISI GAGAL** tetap menyala sampai ada perintah `reset`. Penyebabnya bisa tandon cadangan habis, selang lepas, atau pompa rusak.
 - `isi:on` menjalankan satu siklus lalu kembali ke Auto. Mode Off selalu mematikan pompa. Pompa tidak pernah menyala jika sensor level tidak bisa dipercaya atau alarm sedang aktif.
 
-![Flowchart pompa isi ulang](images/refill.webp)
+![Flowchart pompa isi ulang](images/refill.id.webp)
 
 Level pulih 25 %, kenaikan 2 cm, dan batas 10 menit adalah setelan awal. Ketiganya harus ditetapkan ulang dari pengukuran di rak asli ([kalibrasi](calibration.id.md)).
 

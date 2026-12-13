@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - On-site hardware test sketch with a serial menu.
 - Google Apps Script receiver for Google Sheets.
 - Wokwi simulation, with a script that builds the simulation sketch from the firmware.
-- Documentation in English and Indonesian: hardware, getting started, architecture, MQTT contract, calibration, and testing.
+- Documentation in English and Indonesian, with every diagram in both languages: hardware, getting started, architecture, MQTT contract, calibration, and testing.
 - CI that compiles every sketch for two ESP32 boards with pinned versions, keeps the Wokwi sketch in sync, and checks pull request titles.
 
 [Unreleased]: https://github.com/Zendin110206/hydrosense/commits/main

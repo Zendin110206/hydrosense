@@ -115,7 +115,7 @@ Contoh perintah yang ditolak, dikirim saat tandon hampir kosong dan pompa isi ul
 
 Tampilkan kepada pengguna apa yang dikatakan balasan, bukan apa yang diminta tombol. Dashboard yang direncanakan (flowchart di bawah, Gambar 6.4 proposal) menunggu ack paling lama 5 detik; jika tidak datang, website menampilkan bahwa perintah tidak terkonfirmasi.
 
-![Flowchart website yang direncanakan](images/dashboard.webp)
+![Flowchart website yang direncanakan](images/dashboard.id.webp)
 
 ## Online dan offline
 
