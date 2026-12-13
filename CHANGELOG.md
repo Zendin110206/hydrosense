@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
+Pre-release: compiled and simulated, not yet tested on hardware.
+
 ### Added
 
 - ESP32 firmware: four sensors with fault detection, four status levels, circulation and refill pump control with safety rules in every mode, LCD, LEDs and buzzer, MQTT data with commands and replies, Telegram alerts, and Google Sheets logging.
@@ -15,4 +19,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Documentation in English and Indonesian, with every diagram in both languages: hardware, getting started, architecture, MQTT contract, calibration, and testing.
 - CI that compiles every sketch for two ESP32 boards with pinned versions, keeps the Wokwi sketch in sync, and checks pull request titles.
 
-[Unreleased]: https://github.com/Zendin110206/hydrosense/commits/main
+[Unreleased]: https://github.com/Zendin110206/hydrosense/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Zendin110206/hydrosense/releases/tag/v0.1.0
