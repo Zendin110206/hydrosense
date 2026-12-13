@@ -1,0 +1,22 @@
+name: Feature request · Usulan fitur
+description: Suggest an improvement · Usulkan perbaikan atau fitur baru
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem · Masalah
+      description: What is missing or hard to do? · Apa yang kurang atau sulit dilakukan?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal · Usulan
+    validations:
+      required: true
+  - type: textarea
+    id: pump-safety
+    attributes:
+      label: Effect on pump safety · Pengaruh pada pengaman pompa
+      description: Does it change when a pump may run? · Apakah usulan ini mengubah kapan pompa boleh menyala?

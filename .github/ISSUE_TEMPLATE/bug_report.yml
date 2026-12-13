@@ -1,0 +1,40 @@
+name: Bug report · Laporan bug
+description: Something does not work as documented · Ada yang tidak berjalan sesuai dokumentasi
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste passwords, tokens or the content of `rahasia.h`.
+        Jangan menempelkan password, token, atau isi `rahasia.h`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? · Apa yang terjadi?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Langkah untuk mengulanginya
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior · Yang seharusnya terjadi
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Board and versions · Board dan versi
+      placeholder: ESP32 Dev Module, esp32 core 3.3.0, HydroSense 0.1.0
+  - type: textarea
+    id: serial
+    attributes:
+      label: Serial Monitor output, without secrets · Keluaran Serial Monitor, tanpa rahasia
+      render: text
