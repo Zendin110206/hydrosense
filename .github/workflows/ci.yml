@@ -105,6 +105,7 @@ jobs:
             ci
             deps
             repo
+            web
           requireScope: true
           subjectPattern: ^(?![A-Z]).+$
           subjectPatternError: |
