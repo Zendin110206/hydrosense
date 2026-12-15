@@ -11,7 +11,7 @@ Apa yang sudah dicek, bagaimana caranya, dan apa yang masih terbuka. Berhasil di
 | Skenario simulasi proposal S1–S9 | sesuai harapan, dengan sketch simulasi versi sebelumnya | 21 November 2026 |
 | Uji perangkat keras U1–U15 | **belum diuji** | direncanakan di lokasi |
 | Google Sheets dari ujung ke ujung | **belum diuji**: simulator tidak bisa menjangkau Google | bersama alat (U13) |
-| Website | belum dibuat | paket berikutnya |
+| Dashboard web di browser: firmware Wokwi, pesan uji, lima lebar layar, PWA | sesuai harapan ([di bawah](#web-dashboard)); belum dengan alat asli | 15 Desember 2026 |
 
 ## Compile
 
@@ -58,6 +58,32 @@ Tabel 7.2 proposal. Skenario ini dijalankan pada 21 November 2026 dengan sketch 
 | S8 | DS18B20 dilepas: SENSOR ERROR, pompa tetap diatur level | F |
 | S9 | ECHO dilepas: kedua pompa mati | G |
 
+## Web dashboard
+
+Diuji pada 15 Desember 2026 di Chrome di laptop pengembangan, dengan broker publik sungguhan. Ada dua sumber data, tidak pernah bersamaan:
+
+- firmware asli yang berjalan di simulasi Wokwi (ID alat `hydrosense-tt48-kel9-wokwi`);
+- pengirim uji yang mengirim data dan ack dengan format kontrak, untuk kasus yang tidak bisa dibuat simulasi.
+
+| Pemeriksaan | Cara | Hasil |
+|---|---|---|
+| Data live | Wokwi berjalan; dibandingkan dengan Serial Monitor | angka, status, dan keadaan pompa sama dengan baris `[DATA]` |
+| WASPADA dan BAHAYA beserta penyebabnya | Wokwi: jarak 25 cm (level 19 %) dan 29 cm (level 3–4 %). Pengirim uji: TDS 732 ppm, air 29 °C | WASPADA "level air", BAHAYA "level air", WASPADA "TDS", BAHAYA "suhu air" |
+| SENSOR ERROR | Wokwi: jarak di luar rentang; kabel DS18B20 dilepas. Pengirim uji: setiap tanda `err`, lalu semuanya sekaligus | sensor yang rusak disebut namanya; nilainya ditandai bukan bacaan baru; kedua pompa mati saat sensor level rusak |
+| Perintah diterima | Wokwi: `sir:off`, `sir:auto`, `isi:on`, `isi:off`, `isi:auto`, `reset` | "Diterima"; 0,6–1,1 detik dari klik sampai balasan tampil |
+| Perintah ditolak | Wokwi: `level rendah`, `isi gagal, reset dulu`, `sensor level error`, `tandon sudah penuh`. Pengirim uji: `perintah tidak dikenal` | "Ditolak" dengan alasan dalam kalimat biasa dan alasan aslinya |
+| Tanpa ack, ack terlambat | Pengirim uji | "Tidak terkonfirmasi" setelah 5 detik dan tombol bisa dipakai lagi; ack setelah 6 detik tetap memperbarui hasil |
+| Offline lalu online lagi | Wokwi dihentikan, lalu dijalankan | "data lama" setelah 15 detik, "offline" (Last Will) sekitar 22 detik setelah data terakhir; online dan ada data lagi setelah dijalankan ulang |
+| Perintah tidak pernah retained | Klien MQTT baru berlangganan kedua topik `cmd` | tidak ada pesan tersimpan |
+| Latensi di browser (U8) | Pengirim uji mengirim → layar | 0,20 detik (5 pesan) |
+| Pesan rusak, nilai `null`, uptime panjang | Pengirim uji | dilewati tanpa menghentikan halaman; "—" untuk nilai kosong; "40 hari 3 jam" |
+| Lebar 1440, 1024, 820, 390, dan 360 px | Browser | tidak bisa digeser ke samping; target sentuh minimal 44 px di HP; menu bisa dipakai dengan sentuhan dan keyboard |
+| Aksesibilitas | Browser | satu `h1`, landmark, label di setiap kontrol, hasil perintah diumumkan, kontras teks terukur minimal 4,5 : 1 |
+| PWA | Chrome di `localhost` | manifest dan ikon valid; service worker aktif; halaman terbuka dari cache saat server dimatikan |
+| Aksi baca Apps Script | Uji logika dengan tiruan layanan Google | 14 dari 14 lolos; uji di Google menunggu sheet-nya dibuat |
+
+Belum: alat asli, jaringan seluler (U9), riwayat dengan Google Sheet sungguhan, dan pemasangan di HP (U15).
+
 ## Uji perangkat keras U1–U15
 
 Dari Tabel 7.5 proposal. Status per 13 Desember 2026: **belum ada yang dijalankan.** Hasilnya akan ditambahkan di sini, lengkap dengan tanggal, setelah pengujian di lokasi.
@@ -80,4 +106,4 @@ Dari Tabel 7.5 proposal. Status per 13 Desember 2026: **belum ada yang dijalanka
 | U14 | Deteksi sensor rusak | Cabut DS18B20 dan kabel ultrasonik satu per satu | SENSOR ERROR dalam 10 detik; sensor level rusak mematikan kedua pompa |
 | U15 | PWA dan usability | Pasang website di HP; minimal 5 orang mengerjakan 4 tugas lalu mengisi kuesioner SUS | PWA terpasang; rata-rata skor SUS ≥ 68 |
 
-U5, U8, U9, U11, dan U15 juga membutuhkan website, yang belum dibuat.
+U5, U8, U9, U11, dan U15 juga membutuhkan website. Website sudah siap dan diuji di browser pada 15 Desember 2026 ([di atas](#web-dashboard)).

@@ -4,7 +4,7 @@
 
 The messages between the HydroSense device and the website. The website must follow this page exactly. It is written from `firmware/HydroSense/jaringan.ino` and `pompa.ino`; if the code changes, this page changes in the same pull request.
 
-**Status (13 December 2026):** in the Wokwi simulation of 12 December 2026, the device connected to the public broker and commands published to its `cmd` topic were received and executed (Serial log). The website does not exist yet.
+**Status (15 December 2026):** in the Wokwi simulation of 12 December 2026, the device connected to the public broker and commands published to its `cmd` topic were received and executed (Serial log). On 15 December 2026 the [web dashboard](web-dashboard.md) was tested against this contract with the firmware in Wokwi and with test messages (see [testing](testing.md#web-dashboard)). Not yet tested with the real device.
 
 ## Broker
 
@@ -113,9 +113,9 @@ A rejected command, sent while the tank was nearly empty and the refill pump was
 | `pompa_sir`, `pompa_isi` | Pump states after the command: 1 running, 0 stopped |
 | `mode_sir`, `mode_isi` | Pump modes after the command: 0 Auto, 1 On, 2 Off |
 
-Show the user what the reply says, not what the button asked for. The planned dashboard (flowchart below, Figure 6.4 of the proposal) waits up to 5 seconds for the ack and otherwise shows that the command was not confirmed.
+Show the user what the reply says, not what the button asked for. The [web dashboard](web-dashboard.md) (flowchart below, Figure 6.4 of the proposal) waits up to 5 seconds for the ack and otherwise shows that the command was not confirmed.
 
-![Planned website flowchart](images/dashboard.webp)
+![Website flowchart](images/dashboard.webp)
 
 ## Online and offline
 

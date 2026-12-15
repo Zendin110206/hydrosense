@@ -11,7 +11,7 @@ What has been checked, how, and what is still open. Compiled and simulated is no
 | Proposal simulation scenarios S1–S9 | as expected, with the earlier simulation sketch | 21 November 2026 |
 | Hardware tests U1–U15 | **not yet tested** | planned on site |
 | Google Sheets end to end | **not tested**: the simulator cannot reach Google | with the device (U13) |
-| Website | not built yet | next package |
+| Web dashboard in a browser: Wokwi firmware, test messages, five widths, PWA | as expected ([below](#web-dashboard)); not yet with the real device | 15 December 2026 |
 
 ## Compile
 
@@ -58,6 +58,32 @@ Table 7.2 of the proposal. They were run on 21 November 2026 with the earlier si
 | S8 | DS18B20 removed: SENSOR ERROR, pumps follow the level | F |
 | S9 | ECHO removed: both pumps off | G |
 
+## Web dashboard
+
+Tested on 15 December 2026 in Chrome on the development laptop, against the public broker. Two data sources, never at the same time:
+
+- the real firmware running in the Wokwi simulation (device ID `hydrosense-tt48-kel9-wokwi`);
+- a test sender that publishes data and acks in the contract format, for cases the simulation cannot produce.
+
+| Check | How | Result |
+|---|---|---|
+| Live data | Wokwi running; compare with the Serial Monitor | values, statuses and pump states match the `[DATA]` lines |
+| WASPADA and BAHAYA with their cause | Wokwi: distance 25 cm (level 19 %) and 29 cm (level 3–4 %). Test sender: TDS 732 ppm, water 29 °C | WASPADA "level air", BAHAYA "level air", WASPADA "TDS", BAHAYA "suhu air" |
+| SENSOR ERROR | Wokwi: distance out of range; DS18B20 wire removed. Test sender: each `err` flag, then all at once | the failed sensor is named; its value is marked as not a new reading; both pumps off when the level sensor fails |
+| Commands accepted | Wokwi: `sir:off`, `sir:auto`, `isi:on`, `isi:off`, `isi:auto`, `reset` | "Diterima"; 0.6–1.1 s from the click to the reply on screen |
+| Commands rejected | Wokwi: `level rendah`, `isi gagal, reset dulu`, `sensor level error`, `tandon sudah penuh`. Test sender: `perintah tidak dikenal` | "Ditolak" with the reason in plain words and the original reason |
+| No ack, late ack | Test sender | "Tidak terkonfirmasi" after 5 s and the buttons work again; an ack after 6 s still updates the result |
+| Offline and back online | Wokwi stopped, then started | "data lama" after 15 s, "offline" (Last Will) about 22 s after the last data; online with data again after the restart |
+| Commands never retained | A new MQTT client subscribed to both `cmd` topics | no stored message |
+| Latency in the browser (U8) | Test sender publish → screen | 0.20 s (5 messages) |
+| Broken message, `null` values, long uptime | Test sender | skipped without stopping the page; "—" for missing values; "40 hari 3 jam" |
+| Widths 1440, 1024, 820, 390 and 360 px | Browser | no sideways scrolling; touch targets at least 44 px on phones; the menu works with touch and keyboard |
+| Accessibility | Browser | one `h1`, landmarks, labels on every control, announced results, measured text contrast at least 4.5 : 1 |
+| PWA | Chrome on `localhost` | manifest and icons valid; service worker active; the page opens from the cache with the server stopped |
+| Apps Script read action | Logic test with stand-ins for the Google services | 14 of 14 checks; a test on Google waits for the sheet |
+
+Not yet: the real device, a mobile network (U9), the history with a real Google Sheet, and installing on a phone (U15).
+
 ## Hardware tests U1–U15
 
 From Table 7.5 of the proposal. Status on 13 December 2026: **none has been run yet.** Results will be added here, with dates, after the tests on site.
@@ -80,4 +106,4 @@ From Table 7.5 of the proposal. Status on 13 December 2026: **none has been run 
 | U14 | Sensor failure detection | Unplug the DS18B20 and the ultrasonic cable, one at a time | SENSOR ERROR within 10 s; a failed level sensor turns both pumps off |
 | U15 | PWA and usability | Install the website on a phone; at least 5 people do 4 tasks and fill in the SUS questionnaire | the PWA installs; average SUS score ≥ 68 |
 
-U5, U8, U9, U11 and U15 also need the website, which is not built yet.
+U5, U8, U9, U11 and U15 also need the website. It is ready and was tested in a browser on 15 December 2026 ([above](#web-dashboard)).

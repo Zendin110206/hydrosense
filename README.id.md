@@ -21,16 +21,17 @@ HydroSense tidak mengukur pH; tim mengecek pH dan menambah nutrisi secara manual
 - **Kendali pompa dengan pengaman di semua mode:** pompa sirkulasi dikunci di bawah 15 % dan dibuka lagi mulai 25 %; pompa isi ulang bekerja dari 30 % sampai 80 %, harus menaikkan air 2 cm setiap 90 detik, dan berhenti setelah paling lama 10 menit. Setiap pompa punya mode Auto, On, dan Off, dan mode On tidak bisa melewati aturan pengaman.
 - **Indikator di lokasi:** LCD 16 × 2 dengan tiga halaman, LED hijau / kuning / merah, buzzer.
 - **MQTT:** data setiap 5 detik, perintah pompa dari website, dan balasan (ack) untuk setiap perintah.
+- **Dashboard web (PWA):** bacaan dan status secara langsung, kontrol pompa yang menampilkan jawaban alat, grafik live dan riwayat, serta unduh CSV; bisa dipasang di HP. Lihat [docs/web-dashboard.id.md](docs/web-dashboard.id.md).
 - **Notifikasi Telegram** saat status berubah, dan pencatatan ke **Google Sheets** setiap 60 detik.
 - **Deteksi sensor rusak:** tiga kali gagal berturut-turut membuat sensor dinyatakan rusak. Untuk sensor level, suhu air, dan TDS artinya SENSOR ERROR; untuk DHT22 hanya peringatan. Sensor level yang rusak mematikan kedua pompa.
 - **Simulasi Wokwi** dengan firmware yang sama.
 
-## Status proyek (13 Desember 2026)
+## Status proyek (15 Desember 2026)
 
 - **Sudah di-compile:** ketiga sketch, untuk ESP32 Dev Module dan DOIT ESP32 DEVKIT V1 dengan versi yang dikunci, di laptop dan di CI.
 - **Sudah disimulasikan:** skenario Wokwi A–H pada 12 Desember 2026 ([hasil](docs/testing.id.md)).
 - **Belum diuji di alat asli.** Papan sudah disolder; uji di lokasi U1–U15 sudah direncanakan.
-- **Website:** direncanakan, belum dibuat. [Kontrak MQTT](docs/mqtt-contract.id.md) sudah siap sebagai pegangannya.
+- **Website:** dibuat di [`web/`](web/) dan diuji di browser pada 15 Desember 2026 dengan firmware di simulasi Wokwi dan dengan pesan uji; belum dengan alat asli. Riwayat butuh Google Sheet, yang belum dipasang. Alamat setelah diterbitkan: https://zendin110206.github.io/hydrosense/. Panduan: [docs/web-dashboard.id.md](docs/web-dashboard.id.md).
 
 ## Perangkat keras sekilas
 
@@ -55,6 +56,7 @@ firmware/uji_perangkat/  menu uji papan di lokasi
 apps-script/             Google Apps Script yang menulis baris ke Google Sheets
 simulation/wokwi/        rangkaian Wokwi dan sketch simulasi hasil generator
 tools/                   skrip yang membuat sketch Wokwi dari firmware
+web/                     dashboard web (PWA): HTML, CSS, dan JavaScript biasa, tanpa proses build
 docs/                    panduan dalam bahasa Inggris dan Indonesia, beserta gambar
 .github/                 workflow CI, templat, Dependabot
 ```
@@ -67,7 +69,7 @@ docs/                    panduan dalam bahasa Inggris dan Indonesia, beserta gam
 4. Upload `firmware/uji_perangkat` lebih dulu dan cek LCD, LED, buzzer, relay, dan sensor dengan pompa belum dipasang.
 5. Isi nilai kalibrasi, pilih **ESP32 Dev Module** (atau **DOIT ESP32 DEVKIT V1**) dan port-nya, lalu upload `firmware/HydroSense`. Buka Serial Monitor pada 115200 baud.
 
-Langkah lengkapnya: [docs/getting-started.id.md](docs/getting-started.id.md).
+Langkah lengkapnya: [docs/getting-started.id.md](docs/getting-started.id.md). Untuk memantau alat dan mengatur pompa, buka [dashboard web](docs/web-dashboard.id.md).
 
 ## Konfigurasi dan kalibrasi
 
@@ -84,7 +86,7 @@ Broker `broker.hivemq.com`: alat memakai port 1883, website memakai WebSocket am
 | `hydrosense/<DEVICE_ID>/cmd` | website → alat | `sir:auto`, `sir:on`, `sir:off`, `isi:auto`, `isi:on`, `isi:off`, `reset` |
 | `hydrosense/<DEVICE_ID>/ack` | alat → website | diterima atau ditolak, beserta alasan dan keadaan pompa |
 
-Semua format pesan: [docs/mqtt-contract.id.md](docs/mqtt-contract.id.md). Cara kerja firmware di dalamnya: [docs/architecture.id.md](docs/architecture.id.md).
+Semua format pesan: [docs/mqtt-contract.id.md](docs/mqtt-contract.id.md). Cara website memakainya: [docs/web-dashboard.id.md](docs/web-dashboard.id.md). Cara kerja firmware di dalamnya: [docs/architecture.id.md](docs/architecture.id.md).
 
 ## Simulasi
 
@@ -100,14 +102,14 @@ Nama-nama di kode dan komentarnya memakai bahasa Indonesia, bahasa kerja tim. Do
 
 ## Tim
 
-Proyek mata kuliah Mikroprosesor dan IoT, Telkom University, 2026. Peran sesuai rencana di proposal proyek:
+Proyek mata kuliah Mikroprosesor dan IoT, Telkom University, 2026. Peran dari proposal proyek, diperbarui pada Desember 2026:
 
 | Anggota | Peran |
 |---|---|
 | Richo Alifian Nokie | Firmware dan IoT |
 | Gading Rizky Maulana | Perancangan sistem dan validasi |
-| Ariq Marwan Permana | Dashboard web dan pencatatan data |
-| Muhammad Zaenal Abidin Abdurrahman | Perangkat keras, mekanik, desain 3D, dan bot Telegram |
+| Ariq Marwan Permana | Pencatatan data (Google Sheets) |
+| Muhammad Zaenal Abidin Abdurrahman | Perangkat keras, mekanik, desain 3D, bot Telegram, dan dashboard web |
 
 Pengkabelan papan di [docs/hardware.id.md](docs/hardware.id.md) disusun dari panduan perakitan papan karya Richo Alifian Nokie.
 
