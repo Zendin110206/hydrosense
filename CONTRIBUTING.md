@@ -29,7 +29,7 @@ Format: `type(scope): description`. English, imperative ("add", not "added"), st
 | | Allowed values |
 |---|---|
 | Types | `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style`, `perf`, `revert` |
-| Scopes | `firmware`, `device-test`, `apps-script`, `simulation`, `hardware`, `docs`, `ci`, `deps`, `repo` |
+| Scopes | `firmware`, `device-test`, `apps-script`, `simulation`, `hardware`, `docs`, `ci`, `deps`, `repo`, `web` |
 
 Examples:
 
@@ -50,6 +50,15 @@ CI checks the pull request title, and the squash commit on `main` takes that tit
 - No new library without a reason written in the pull request, and a pinned version in CI and in [getting started](docs/getting-started.md).
 - A change to pump safety also updates [architecture](docs/architecture.md); a change to messages also updates the [MQTT contract](docs/mqtt-contract.md).
 
+Website (`web/`):
+
+- Plain HTML, CSS and JavaScript. No framework, no build step, no package manager: the files in `web/` are the files the browser loads.
+- Only the two libraries in `web/vendor/` (MQTT.js and Chart.js), with pinned versions and their licenses. A new library needs a written reason.
+- One file per job, named like the firmware tabs; every setting in `web/js/konfigurasi.js`. Screen text in Indonesian.
+- `web/js/koneksi.js` stays the easiest file to read: from top to bottom, plain functions, a comment before every step.
+- The website follows the [MQTT contract](docs/mqtt-contract.md) exactly: it shows what the device reports, never computes a status itself, never shows a command result before the ack, and never publishes a command with the retain flag.
+- No secret in `web/`: the website is public code.
+
 ## Compile locally
 
 In Arduino IDE, open the sketch and click **Verify** for both boards. With arduino-cli (the copy bundled with Arduino IDE works too), from the repository root:
@@ -60,6 +69,16 @@ arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --build-path ../build
 ```
 
 Do the same for `firmware/uji_perangkat` and `simulation/wokwi/sketch`. Keep build folders outside the repository.
+
+## Run the website locally
+
+From the repository root:
+
+```sh
+python -m http.server 8000 --directory web
+```
+
+Open http://localhost:8000 and choose **Simulasi Wokwi** (or open http://localhost:8000/?alat=wokwi). Start the [Wokwi simulation](simulation/wokwi/README.md) to see live data. Check the page at phone and laptop widths before opening a pull request. Details: [docs/web-dashboard.md](docs/web-dashboard.md).
 
 ## Wokwi sketch
 
@@ -77,4 +96,4 @@ Every document has an English file (`name.md`) and an Indonesian twin (`name.id.
 
 ## Secrets
 
-Never commit `rahasia.h`, WiFi passwords, bot tokens, Apps Script addresses, phone numbers or student ID numbers. `.gitignore` ignores every `rahasia.h`. If a secret is pushed by mistake, change it at its source first (new token, new password), then remove it from the repository. See [SECURITY.md](SECURITY.md).
+Never commit `rahasia.h`, WiFi passwords, bot tokens, the Sheets token, phone numbers or student ID numbers. The only Apps Script address allowed in the repository is the one in `web/js/konfigurasi.js`, used by the website to read the history; writing still needs the token. `.gitignore` ignores every `rahasia.h`. If a secret is pushed by mistake, change it at its source first (new token, new password), then remove it from the repository. See [SECURITY.md](SECURITY.md).

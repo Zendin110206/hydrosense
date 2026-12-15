@@ -21,16 +21,17 @@ HydroSense does not measure pH; the team checks pH and adds nutrients by hand.
 - **Pump control with safety in every mode:** the circulation pump locks below 15 % and unlocks from 25 %; the refill pump runs from 30 % to 80 %, must raise the water 2 cm in every 90 s and stops after 10 minutes at most. Each pump has the modes Auto, On and Off, and On cannot bypass the safety rules.
 - **Local indicators:** 16 × 2 LCD with three pages, green / yellow / red LEDs, buzzer.
 - **MQTT:** data every 5 s, pump commands from the website, and a reply (ack) to every command.
+- **Web dashboard (PWA):** live readings and statuses, pump control that shows the device's reply, live and history charts, and CSV download; installable on a phone. See [docs/web-dashboard.md](docs/web-dashboard.md).
 - **Telegram alerts** when the status changes, and **Google Sheets** logging every 60 s.
 - **Sensor fault detection:** three failed readings in a row mark a sensor as failed. That means SENSOR ERROR for the level, water temperature and TDS sensors, and only a warning for the DHT22. A failed level sensor stops both pumps.
 - **Wokwi simulation** of the same firmware.
 
-## Project status (13 December 2026)
+## Project status (15 December 2026)
 
 - **Compiled:** all three sketches, for ESP32 Dev Module and DOIT ESP32 DEVKIT V1 with pinned versions, locally and in CI.
 - **Simulated:** Wokwi scenarios A–H on 12 December 2026 ([results](docs/testing.md)).
 - **Not yet tested on hardware.** The board is soldered; the on-site tests U1–U15 are planned.
-- **Website:** planned, not built yet. The [MQTT contract](docs/mqtt-contract.md) is ready for it.
+- **Website:** built in [`web/`](web/) and tested in a browser on 15 December 2026 with the firmware in the Wokwi simulation and with test messages; not yet with the real device. The history needs the Google Sheet, which is not set up yet. Address once published: https://zendin110206.github.io/hydrosense/. Guide: [docs/web-dashboard.md](docs/web-dashboard.md).
 
 ## Hardware at a glance
 
@@ -55,6 +56,7 @@ firmware/uji_perangkat/  on-site test menu for the board
 apps-script/             Google Apps Script that writes rows to Google Sheets
 simulation/wokwi/        Wokwi circuit and the generated simulation sketch
 tools/                   script that builds the Wokwi sketch from the firmware
+web/                     web dashboard (PWA): plain HTML, CSS and JavaScript, no build step
 docs/                    guides in English and Indonesian, with images
 .github/                 CI workflow, templates, Dependabot
 ```
@@ -67,7 +69,7 @@ docs/                    guides in English and Indonesian, with images
 4. Upload `firmware/uji_perangkat` first and check the LCD, LEDs, buzzer, relays and sensors with the pumps disconnected.
 5. Set the calibration values, choose **ESP32 Dev Module** (or **DOIT ESP32 DEVKIT V1**) and the port, and upload `firmware/HydroSense`. Open the Serial Monitor at 115200 baud.
 
-Step by step: [docs/getting-started.md](docs/getting-started.md).
+Step by step: [docs/getting-started.md](docs/getting-started.md). To watch the device and control the pumps, open the [web dashboard](docs/web-dashboard.md).
 
 ## Configuration and calibration
 
@@ -84,7 +86,7 @@ Broker `broker.hivemq.com`: the device uses port 1883, the website a secure WebS
 | `hydrosense/<DEVICE_ID>/cmd` | website → device | `sir:auto`, `sir:on`, `sir:off`, `isi:auto`, `isi:on`, `isi:off`, `reset` |
 | `hydrosense/<DEVICE_ID>/ack` | device → website | accepted or rejected, with the reason and the pump states |
 
-All message formats: [docs/mqtt-contract.md](docs/mqtt-contract.md). How the firmware works inside: [docs/architecture.md](docs/architecture.md).
+All message formats: [docs/mqtt-contract.md](docs/mqtt-contract.md). How the website uses them: [docs/web-dashboard.md](docs/web-dashboard.md). How the firmware works inside: [docs/architecture.md](docs/architecture.md).
 
 ## Simulation
 
@@ -100,14 +102,14 @@ Code identifiers and comments are in Indonesian, the team's working language. Do
 
 ## Team
 
-Course project for Microprocessors and IoT, Telkom University, 2026. Roles as planned in the project proposal:
+Course project for Microprocessors and IoT, Telkom University, 2026. Roles from the project proposal, updated in December 2026:
 
 | Member | Role |
 |---|---|
 | Richo Alifian Nokie | Firmware and IoT |
 | Gading Rizky Maulana | System design and validation |
-| Ariq Marwan Permana | Web dashboard and data logging |
-| Muhammad Zaenal Abidin Abdurrahman | Hardware, mechanics, 3D design and Telegram bot |
+| Ariq Marwan Permana | Data logging (Google Sheets) |
+| Muhammad Zaenal Abidin Abdurrahman | Hardware, mechanics, 3D design, Telegram bot and web dashboard |
 
 The board wiring in [docs/hardware.md](docs/hardware.md) is based on the board assembly guide by Richo Alifian Nokie.
 

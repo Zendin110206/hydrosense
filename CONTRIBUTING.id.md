@@ -29,7 +29,7 @@ Format: `type(scope): description`. Berbahasa Inggris, kalimat perintah ("add", 
 | | Nilai yang boleh |
 |---|---|
 | Type | `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style`, `perf`, `revert` |
-| Scope | `firmware`, `device-test`, `apps-script`, `simulation`, `hardware`, `docs`, `ci`, `deps`, `repo` |
+| Scope | `firmware`, `device-test`, `apps-script`, `simulation`, `hardware`, `docs`, `ci`, `deps`, `repo`, `web` |
 
 Contoh:
 
@@ -50,6 +50,15 @@ CI memeriksa judul pull request, dan commit squash di `main` memakai judul terse
 - Tidak ada library baru tanpa alasan tertulis di pull request, serta versi yang dikunci di CI dan di [memulai](docs/getting-started.id.md).
 - Perubahan pada pengaman pompa juga memperbarui [arsitektur](docs/architecture.id.md); perubahan pada pesan juga memperbarui [kontrak MQTT](docs/mqtt-contract.id.md).
 
+Website (`web/`):
+
+- HTML, CSS, dan JavaScript biasa. Tanpa framework, tanpa proses build, tanpa package manager: file di `web/` adalah file yang dimuat browser.
+- Hanya dua pustaka di `web/vendor/` (MQTT.js dan Chart.js), dengan versi yang dikunci dan lisensinya. Pustaka baru butuh alasan tertulis.
+- Satu file untuk satu tugas, diberi nama seperti tab firmware; semua setelan di `web/js/konfigurasi.js`. Teks layar berbahasa Indonesia.
+- `web/js/koneksi.js` tetap menjadi file yang paling mudah dibaca: dari atas ke bawah, fungsi biasa, ada komentar sebelum setiap langkah.
+- Website mengikuti [kontrak MQTT](docs/mqtt-contract.id.md) persis: menampilkan apa yang dilaporkan alat, tidak pernah menghitung status sendiri, tidak pernah menampilkan hasil perintah sebelum ack datang, dan tidak pernah mengirim perintah dengan tanda retain.
+- Tidak ada rahasia di `web/`: website adalah kode publik.
+
 ## Compile di laptop
 
 Di Arduino IDE, buka sketch lalu klik **Verify** untuk kedua board. Dengan arduino-cli (salinan bawaan Arduino IDE juga bisa), dari folder utama repositori:
@@ -60,6 +69,16 @@ arduino-cli compile --fqbn esp32:esp32:esp32doit-devkit-v1 --build-path ../build
 ```
 
 Lakukan hal yang sama untuk `firmware/uji_perangkat` dan `simulation/wokwi/sketch`. Simpan folder build di luar repositori.
+
+## Menjalankan website di laptop
+
+Dari folder utama repositori:
+
+```sh
+python -m http.server 8000 --directory web
+```
+
+Buka http://localhost:8000 dan pilih **Simulasi Wokwi** (atau buka http://localhost:8000/?alat=wokwi). Jalankan [simulasi Wokwi](simulation/wokwi/README.id.md) supaya ada data live. Cek halaman di lebar HP dan laptop sebelum membuka pull request. Rinciannya: [docs/web-dashboard.id.md](docs/web-dashboard.id.md).
 
 ## Sketch Wokwi
 
@@ -77,4 +96,4 @@ Setiap dokumen punya file bahasa Inggris (`nama.md`) dan kembaran bahasa Indones
 
 ## Rahasia
 
-Jangan pernah meng-commit `rahasia.h`, password WiFi, token bot, alamat Apps Script, nomor HP, atau NIM. `.gitignore` mengabaikan setiap `rahasia.h`. Jika rahasia terlanjur di-push, ganti dulu dari sumbernya (token baru, password baru), baru hapus dari repositori. Lihat [SECURITY.id.md](SECURITY.id.md).
+Jangan pernah meng-commit `rahasia.h`, password WiFi, token bot, token Sheets, nomor HP, atau NIM. Satu-satunya alamat Apps Script yang boleh ada di repositori adalah alamat di `web/js/konfigurasi.js`, yang dipakai website untuk membaca riwayat; menulis tetap butuh token. `.gitignore` mengabaikan setiap `rahasia.h`. Jika rahasia terlanjur di-push, ganti dulu dari sumbernya (token baru, password baru), baru hapus dari repositori. Lihat [SECURITY.id.md](SECURITY.id.md).

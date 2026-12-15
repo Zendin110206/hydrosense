@@ -18,6 +18,7 @@ Use **Security → Report a vulnerability** in this repository (GitHub private v
 
 - The WiFi credentials, the Telegram bot token and chat id, and the Google Apps Script address and token live only in `firmware/HydroSense/rahasia.h`, on the laptop that uploads the firmware. Git ignores that file; the repository only holds the empty template `rahasia_contoh.h`.
 - The Google Sheets token is also stored in the Script Properties of the Apps Script project, never in the code.
+- The web dashboard is public code that runs in every visitor's browser, so it holds no secret: only the broker address, the topic names, the device IDs, and the Apps Script address used for reading the history. Reading the history needs no token; writing a row still needs the token that only the device knows.
 - If a secret leaks: revoke the bot token with @BotFather (`/revoke`), change the `SHEETS_TOKEN` script property, change the WiFi password, update `rahasia.h`, and upload the firmware again.
 
 ## Known limitations
@@ -28,6 +29,8 @@ These are accepted for supervised tests only:
 2. **Readable command topic.** The device ID and the topic names are in this public repository, so anyone can publish pump commands.
 3. **HTTPS without certificate checks.** The Telegram and Google Sheets requests use `setInsecure()`: the connection is encrypted, but the server's identity is not verified.
 4. **Token in the request address.** The Google Sheets token travels as a URL parameter.
+5. **No login on the web dashboard.** Anyone who opens the dashboard can use the pump controls, the same as any MQTT client. The website adds no protection of its own and does not pretend to.
+6. **The history can be read by anyone with the Apps Script address.** It contains readings and pump states only.
 
 ## What still protects the pumps
 

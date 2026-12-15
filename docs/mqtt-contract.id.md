@@ -4,7 +4,7 @@
 
 Pesan-pesan antara alat HydroSense dan website. Website harus mengikuti halaman ini dengan tepat. Isinya ditulis dari `firmware/HydroSense/jaringan.ino` dan `pompa.ino`; jika kodenya berubah, halaman ini ikut diubah di pull request yang sama.
 
-**Status (13 Desember 2026):** pada simulasi Wokwi tanggal 12 Desember 2026, alat tersambung ke broker publik, dan perintah yang dikirim ke topik `cmd`-nya diterima dan dijalankan (log Serial). Website belum dibuat.
+**Status (15 Desember 2026):** pada simulasi Wokwi tanggal 12 Desember 2026, alat tersambung ke broker publik, dan perintah yang dikirim ke topik `cmd`-nya diterima dan dijalankan (log Serial). Pada 15 Desember 2026 [dashboard web](web-dashboard.id.md) diuji terhadap kontrak ini dengan firmware di Wokwi dan dengan pesan uji (lihat [pengujian](testing.id.md#web-dashboard)). Belum diuji dengan alat asli.
 
 ## Broker
 
@@ -113,9 +113,9 @@ Contoh perintah yang ditolak, dikirim saat tandon hampir kosong dan pompa isi ul
 | `pompa_sir`, `pompa_isi` | Keadaan pompa setelah perintah: 1 menyala, 0 mati |
 | `mode_sir`, `mode_isi` | Mode pompa setelah perintah: 0 Auto, 1 On, 2 Off |
 
-Tampilkan kepada pengguna apa yang dikatakan balasan, bukan apa yang diminta tombol. Dashboard yang direncanakan (flowchart di bawah, Gambar 6.4 proposal) menunggu ack paling lama 5 detik; jika tidak datang, website menampilkan bahwa perintah tidak terkonfirmasi.
+Tampilkan kepada pengguna apa yang dikatakan balasan, bukan apa yang diminta tombol. [Dashboard web](web-dashboard.id.md) (flowchart di bawah, Gambar 6.4 proposal) menunggu ack paling lama 5 detik; jika tidak datang, website menampilkan bahwa perintah tidak terkonfirmasi.
 
-![Flowchart website yang direncanakan](images/dashboard.id.webp)
+![Flowchart website](images/dashboard.id.webp)
 
 ## Online dan offline
 
