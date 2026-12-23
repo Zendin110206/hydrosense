@@ -11,9 +11,11 @@ The messages between the HydroSense device and the website. The website must fol
 | | Device (ESP32) | Website |
 |---|---|---|
 | Broker | `broker.hivemq.com` (public) | the same |
-| Connection | MQTT over TCP, port 1883, no TLS | MQTT over secure WebSocket: `wss://broker.hivemq.com:8884/mqtt` |
+| Connection | MQTT over TCP, port 1883, no TLS | MQTT over secure WebSocket: `wss://mqtt-dashboard.com:8884/mqtt` |
 | Login | none | none |
 | Client ID | `<DEVICE_ID>-<hex number from the chip's factory MAC>` | any other unique ID |
+
+`mqtt-dashboard.com` is another name for the same HiveMQ servers, but it only has IPv4 addresses. On mobile data (tested 23 December 2026), the IPv6 addresses of `broker.hivemq.com` were cut off during the TLS handshake, so the website could not connect.
 
 Two clients with the same client ID disconnect each other, so the website must never reuse the device's ID.
 

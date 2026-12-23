@@ -54,7 +54,7 @@ sequenceDiagram
 {"t_udara":28.4,"rh":71,"t_air":24.0,"tds":682,"tds_mv":1658,"tds_estimasi":0,"level":71,"jarak_cm":12.2,"st":{"tds":0,"suhu":0,"level":0,"total":0},"err":{"sonar":0,"ds18b20":0,"tds":0,"dht":0},"pompa_sir":1,"pompa_isi":0,"mode_sir":0,"mode_isi":0,"isi_gagal":0,"uptime":125}
 ```
 
-**Step 2. The website connects to the broker.** `mulaiKoneksi()` in [`web/js/koneksi.js`](../web/js/koneksi.js) uses the MQTT.js library. The browser has to use a secure WebSocket (`wss://broker.hivemq.com:8884/mqtt`), and it uses its own client ID, never the device's:
+**Step 2. The website connects to the broker.** `mulaiKoneksi()` in [`web/js/koneksi.js`](../web/js/koneksi.js) uses the MQTT.js library. The browser has to use a secure WebSocket (`wss://mqtt-dashboard.com:8884/mqtt`), and it uses its own client ID, never the device's:
 
 ```js
 klien = mqtt.connect(PENGATURAN.alamatBroker, {

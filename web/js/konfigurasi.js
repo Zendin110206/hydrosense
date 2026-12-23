@@ -7,7 +7,9 @@
 export const PENGATURAN = {
   // Broker MQTT publik HiveMQ. Browser wajib memakai WebSocket aman (wss, port 8884);
   // ESP32 memakai port 1883. Keduanya bertemu di broker yang sama.
-  alamatBroker: 'wss://broker.hivemq.com:8884/mqtt',
+  // mqtt-dashboard.com adalah nama lain server broker.hivemq.com, tetapi hanya punya alamat
+  // IPv4. Lewat data seluler, alamat IPv6 broker.hivemq.com terputus saat TLS dimulai.
+  alamatBroker: 'wss://mqtt-dashboard.com:8884/mqtt',
 
   // Alat yang bisa dipilih. ID harus sama persis dengan DEVICE_ID di firmware.
   alat: {
