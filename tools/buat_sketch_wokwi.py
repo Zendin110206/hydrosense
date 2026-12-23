@@ -43,6 +43,8 @@ PENGGANTI_KONFIGURASI = {
 PENGATURAN_JARINGAN = (
     '#define WIFI_SSID "Wokwi-GUEST"\n'
     '#define WIFI_PASSWORD ""\n'
+    '#define WIFI_SSID_2 "Wokwi-GUEST"\n'
+    '#define WIFI_PASSWORD_2 ""\n'
     '#define TELEGRAM_BOT_TOKEN ""\n'
     '#define TELEGRAM_CHAT_ID ""\n'
     '#define SHEETS_URL ""\n'

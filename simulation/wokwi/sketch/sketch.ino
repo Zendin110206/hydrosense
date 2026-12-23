@@ -143,6 +143,8 @@ const int MQTT_PORT = 1883;
 // di-compile memakai contoh (WiFi tidak akan tersambung, sensor dan pompa tetap jalan).
 #define WIFI_SSID "Wokwi-GUEST"
 #define WIFI_PASSWORD ""
+#define WIFI_SSID_2 "Wokwi-GUEST"
+#define WIFI_PASSWORD_2 ""
 #define TELEGRAM_BOT_TOKEN ""
 #define TELEGRAM_CHAT_ID ""
 #define SHEETS_URL ""
@@ -291,6 +293,8 @@ void loop() {
  *   hydrosense/<DEVICE_ID>/ack     alat -> website, balasan setiap perintah
  */
 
+#include <esp_wifi.h>
+
 String idKlienMqtt;
 bool wifiTersambungSebelumnya = false;
 unsigned long waktuCobaWifiTerakhir = 0;
@@ -300,12 +304,28 @@ String topikMqtt(const char *akhiran) {
   return String("hydrosense/") + DEVICE_ID + "/" + akhiran;
 }
 
+// WiFi utama dan cadangan. Dicoba bergantian sampai salah satu tersambung.
+const char *NAMA_WIFI[] = {WIFI_SSID, WIFI_SSID_2};
+const char *PASSWORD_WIFI[] = {WIFI_PASSWORD, WIFI_PASSWORD_2};
+int giliranWifi = 0;   // 0 = utama, 1 = cadangan
+
+void cobaWifi() {
+  waktuCobaWifiTerakhir = millis();
+  Serial.printf("[WIFI] Mencoba \"%s\"...\n", NAMA_WIFI[giliranWifi]);
+
+  // Hentikan pencarian WiFi sebelumnya. Kalau masih mencari, ESP32 menolak pindah.
+  WiFi.setAutoReconnect(false);
+  esp_wifi_disconnect();
+  delay(100);
+
+  WiFi.setAutoReconnect(true);   // ulangi terus WiFi ini sampai gilirannya habis
+  WiFi.begin(NAMA_WIFI[giliranWifi], PASSWORD_WIFI[giliranWifi]);   // tidak menunggu
+  giliranWifi = 1 - giliranWifi;   // percobaan berikutnya memakai yang satunya
+}
+
 void siapkanJaringan() {
   WiFi.mode(WIFI_STA);
-  WiFi.setAutoReconnect(true);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);    // tidak menunggu; loop() langsung jalan
-  waktuCobaWifiTerakhir = millis();
-  Serial.printf("[WIFI] Menyambung ke \"%s\"...\n", WIFI_SSID);
+  cobaWifi();
 
   // ID klien unik per papan ESP32, supaya tidak bentrok dengan klien lain di broker.
   idKlienMqtt = String(DEVICE_ID) + "-" + String((uint32_t)ESP.getEfuseMac(), HEX);
@@ -324,15 +344,14 @@ void jagaKoneksi() {
       Serial.println(WiFi.localIP());
     } else {
       Serial.println("[WIFI] Terputus, alat tetap jalan secara lokal");
+      waktuCobaWifiTerakhir = millis();   // beri 15 detik untuk WiFi yang sama dulu
     }
   }
 
   if (!wifiTersambung) {
-    // Cadangan jika sambung ulang otomatis belum berhasil.
+    // Belum tersambung setelah 15 detik: coba WiFi yang satunya.
     if (millis() - waktuCobaWifiTerakhir >= INTERVAL_COBA_WIFI) {
-      waktuCobaWifiTerakhir = millis();
-      WiFi.disconnect();
-      WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+      cobaWifi();
     }
     return;
   }

@@ -101,6 +101,8 @@ Powered from USB, without pumps, without the 12 V supply and without water in th
 | Relay modules | both click and switch from the website; tested one at a time on GPIO 25 (refill) and GPIO 23 (circulation) |
 | Level sensor out of range | SENSOR ERROR, pump output off, On rejected |
 | Website over mobile data | connects and shows live readings, tested from a laptop on a phone hotspot |
+| Backup WiFi | 6 of 6 restarts used the main network; with the main network missing, 3 of 3 restarts switched to a phone hotspot after 15 seconds |
+| Commands over mobile data | accepted and rejected commands answered within 0.7 seconds, tested from a laptop on a phone hotspot |
 | Running time | 1 hour 12 minutes without a restart |
 
 The board uses an **HC-SR04** instead of the JSN-SR04T from the proposal. Pins and code are the same, but the HC-SR04 is not waterproof.

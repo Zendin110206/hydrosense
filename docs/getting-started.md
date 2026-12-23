@@ -38,7 +38,7 @@ The other libraries (`WiFi`, `HTTPClient`, `WiFiClientSecure`, `Wire`) come with
 `rahasia.h` holds the WiFi password and the service tokens. Git ignores it; never commit it.
 
 1. In `firmware/HydroSense/`, copy `rahasia_contoh.h` and name the copy `rahasia.h`.
-2. Fill in `WIFI_SSID` and `WIFI_PASSWORD` for the network at the rack. The ESP32 only works with 2.4 GHz WiFi.
+2. Fill in `WIFI_SSID` and `WIFI_PASSWORD` for the network at the rack. The ESP32 only works with 2.4 GHz WiFi. `WIFI_SSID_2` and `WIFI_PASSWORD_2` are for a backup network, for example a phone hotspot; the device tries the two in turn every 15 seconds until one connects.
 3. You can leave the Telegram and Google Sheets values empty. While a value is empty, that feature switches itself off; sensors and pumps are not affected.
 
 **Telegram (optional).** In Telegram, open @BotFather, send `/newbot` and follow the steps; it gives you the bot token. Send `/start` to your new bot (or add the bot to the team group and send `/start` there). Then open `https://api.telegram.org/bot<token>/getUpdates` in a browser: the number after `"chat":{"id":` is the chat id (group ids start with `-`). Put the token in `TELEGRAM_BOT_TOKEN` and the chat id in `TELEGRAM_CHAT_ID`.

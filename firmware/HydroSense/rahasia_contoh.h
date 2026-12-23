@@ -15,6 +15,10 @@
 #define WIFI_SSID "NAMA_WIFI"
 #define WIFI_PASSWORD "PASSWORD_WIFI"
 
+// WiFi cadangan, misalnya hotspot HP. Dipakai saat WiFi utama tidak ada.
+#define WIFI_SSID_2 "NAMA_HOTSPOT"
+#define WIFI_PASSWORD_2 "PASSWORD_HOTSPOT"
+
 // Telegram: token dari @BotFather dan chat id penerima.
 #define TELEGRAM_BOT_TOKEN ""
 #define TELEGRAM_CHAT_ID ""
