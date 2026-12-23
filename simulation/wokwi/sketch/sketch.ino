@@ -991,6 +991,20 @@ String penyebabStatus() {
  *   SENSOR ERROR : LED merah berkedip, LCD menyebut sensor yang rusak
  */
 
+bool lcdAda = false;   // true = LCD terpasang dan menjawab
+
+// Menyapa LCD. Kalau LCD baru tersambung (lagi), layarnya disiapkan dari awal.
+bool lcdSiap() {
+  Wire.beginTransmission(ALAMAT_LCD);
+  bool menjawab = Wire.endTransmission() == 0;   // 0 = LCD menjawab
+  if (menjawab && !lcdAda) {
+    lcd.init();
+    lcd.backlight();
+  }
+  lcdAda = menjawab;
+  return lcdAda;
+}
+
 void siapkanTampilan() {
   pinMode(PIN_LED_HIJAU, OUTPUT);
   pinMode(PIN_LED_KUNING, OUTPUT);
@@ -998,10 +1012,11 @@ void siapkanTampilan() {
   pinMode(PIN_BUZZER, OUTPUT);
   digitalWrite(PIN_BUZZER, LOW);
 
-  lcd.init();          // juga menyalakan I2C di SDA 21 / SCL 22
-  lcd.backlight();
-  tulisBarisLcd(0, "   HydroSense");
-  tulisBarisLcd(1, "  menyiapkan...");
+  Wire.begin();        // menyalakan I2C di SDA 21 / SCL 22
+  if (lcdSiap()) {
+    tulisBarisLcd(0, "   HydroSense");
+    tulisBarisLcd(1, "  menyiapkan...");
+  }
 }
 
 // Dipanggil setiap putaran loop(). Kedip memakai jam millis(), bukan delay().
@@ -1031,6 +1046,8 @@ void tulisBarisLcd(int baris, String teks) {
 
 // Tiga halaman bergantian setiap 3 detik.
 void tampilkanHalamanLcd() {
+  if (!lcdSiap()) return;   // tanpa LCD, sensor dan pompa tetap jalan
+
   if (halamanLcd == 0) {
     if (statusTotal == SENSOR_ERROR) {
       tulisBarisLcd(0, "SENSOR ERROR");
@@ -1050,8 +1067,8 @@ void tampilkanHalamanLcd() {
     tulisBarisLcd(1, "WiFi:" + wifi + " MQTT:" + broker);
   } else {
     tulisBarisLcd(0, String("Sir:") + (pompaSirkulasiNyala ? "ON  " : "OFF ") + NAMA_MODE[modeSirkulasi]);
-    String isi = isiGagal ? "GAGAL" : (pompaIsiUlangNyala ? "ON  " : "OFF ");
-    tulisBarisLcd(1, "Isi:" + isi + " " + NAMA_MODE[modeIsiUlang]);
+    String isi = isiGagal ? "GAGAL " : (pompaIsiUlangNyala ? "ON  " : "OFF ");
+    tulisBarisLcd(1, "Isi:" + isi + NAMA_MODE[modeIsiUlang]);
   }
   halamanLcd = (halamanLcd + 1) % 3;
 }
