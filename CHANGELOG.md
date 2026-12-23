@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Web dashboard (PWA) in `web/`: live readings and statuses over MQTT, pump control that shows the device's reply (ack), live and history charts, CSV download, a switch between the real device and the Wokwi simulation, and an offline start from the cache.
 - GitHub Pages workflow that publishes `web/`.
 - Guide `docs/web-dashboard.md` in English and Indonesian.
+- Backup WiFi network in `rahasia.h`; the device tries both networks in turn until one connects.
 - Read action `aksi=riwayat` in `apps-script/Code.gs` for the website's history; writing is unchanged.
 
 ### Changed

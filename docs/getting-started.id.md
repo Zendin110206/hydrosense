@@ -38,7 +38,7 @@ Library lain (`WiFi`, `HTTPClient`, `WiFiClientSecure`, `Wire`) sudah ikut dalam
 `rahasia.h` berisi password WiFi dan token layanan. File ini diabaikan Git; jangan pernah di-commit.
 
 1. Di folder `firmware/HydroSense/`, salin `rahasia_contoh.h` lalu beri nama salinannya `rahasia.h`.
-2. Isi `WIFI_SSID` dan `WIFI_PASSWORD` sesuai WiFi di lokasi rak. ESP32 hanya bisa memakai WiFi 2,4 GHz.
+2. Isi `WIFI_SSID` dan `WIFI_PASSWORD` sesuai WiFi di lokasi rak. ESP32 hanya bisa memakai WiFi 2,4 GHz. `WIFI_SSID_2` dan `WIFI_PASSWORD_2` untuk jaringan cadangan, misalnya hotspot HP; alat mencoba keduanya bergantian tiap 15 detik sampai salah satu tersambung.
 3. Nilai Telegram dan Google Sheets boleh dibiarkan kosong. Selama kosong, fitur tersebut mati sendiri; sensor dan pompa tidak terpengaruh.
 
 **Telegram (opsional).** Di Telegram, buka @BotFather, kirim `/newbot`, lalu ikuti langkahnya; BotFather memberikan token bot. Kirim `/start` ke bot barumu (atau masukkan bot ke grup tim lalu kirim `/start` di sana). Lalu buka `https://api.telegram.org/bot<token>/getUpdates` di browser: angka setelah `"chat":{"id":` adalah chat id (id grup diawali tanda `-`). Isi token ke `TELEGRAM_BOT_TOKEN` dan chat id ke `TELEGRAM_CHAT_ID`.
