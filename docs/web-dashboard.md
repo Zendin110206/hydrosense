@@ -6,11 +6,11 @@ The HydroSense dashboard is a web page that shows the device's readings live and
 
 The screen text is in Indonesian, like the device.
 
-**Status (15 December 2026):**
+**Status (23 December 2026):**
 - Tested in a browser against the real public broker:
   - with the real firmware running in the Wokwi simulation;
   - with a test sender for the cases the simulation cannot produce.
-- Not yet tested with the real device.
+- Live readings and pump commands worked with the real board on 23 December 2026.
 - The history section needs the Google Sheet and the new Apps Script version, which are not set up yet.
 
 Results are in [testing](testing.md#web-dashboard).
@@ -220,5 +220,5 @@ The layout and component styles follow the free [TailAdmin](https://github.com/T
 - **Public broker:** the broker has no password. Anyone who knows the topics can read the data and send commands, with or without this website. The safety rules on the ESP32 still decide every command. See [SECURITY.md](../SECURITY.md).
 - **No login:** the website has no accounts, so anyone with the address can use the controls.
 - **History:** it works only after the Google Sheet and the Apps Script are set up, and it only has rows from the real device. The Wokwi simulation cannot reach Google.
-- **Hardware:** not yet tested with the real device (tests U5, U8–U11, U15 in [testing](testing.md)).
+- **Hardware:** the first run on the real board worked; the measured tests are still open (tests U5, U8–U11, U15 in [testing](testing.md)).
 - **Telegram:** alerts are sent by the ESP32, not by the website.

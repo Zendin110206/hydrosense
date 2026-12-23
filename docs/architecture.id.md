@@ -4,7 +4,7 @@
 
 Bagaimana firmware disusun dan apa yang dikerjakannya dari detik ke detik.
 
-**Status (13 Desember 2026):** perilaku di bawah ini diambil dari kode di `firmware/HydroSense/` dan sudah dicek di simulasi Wokwi ([pengujian](testing.id.md)). Perilaku ini belum diuji di alat asli.
+**Status (13 Desember 2026):** perilaku di bawah ini diambil dari kode di `firmware/HydroSense/` dan sudah dicek di simulasi Wokwi ([pengujian](testing.id.md)). Percobaan pertama di papan asli dilakukan pada 23 Desember 2026, tanpa pompa.
 
 ![Blok diagram: masukan, ESP32, keluaran, dan layanan cloud](images/overview.id.webp)
 

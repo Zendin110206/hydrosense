@@ -4,7 +4,7 @@
 
 The messages between the HydroSense device and the website. The website must follow this page exactly. It is written from `firmware/HydroSense/jaringan.ino` and `pompa.ino`; if the code changes, this page changes in the same pull request.
 
-**Status (15 December 2026):** in the Wokwi simulation of 12 December 2026, the device connected to the public broker and commands published to its `cmd` topic were received and executed (Serial log). On 15 December 2026 the [web dashboard](web-dashboard.md) was tested against this contract with the firmware in Wokwi and with test messages (see [testing](testing.md#web-dashboard)). Not yet tested with the real device.
+**Status (15 December 2026):** in the Wokwi simulation of 12 December 2026, the device connected to the public broker and commands published to its `cmd` topic were received and executed (Serial log). On 15 December 2026 the [web dashboard](web-dashboard.md) was tested against this contract with the firmware in Wokwi and with test messages (see [testing](testing.md#web-dashboard)). On 23 December 2026 the real board used the same topics with the website.
 
 ## Broker
 

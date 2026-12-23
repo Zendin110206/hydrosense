@@ -174,7 +174,7 @@
               <table class="tabel">
                 <thead><tr><th scope="col">Sensor</th><th scope="col">Untuk</th><th scope="col">Keadaan</th></tr></thead>
                 <tbody>
-                  <tr><td>Ultrasonik (JSN-SR04T)</td><td>Level tandon</td><td><span class="lencana" id="sehat-sonar" data-status="kosong">—</span></td></tr>
+                  <tr><td>Ultrasonik (HC-SR04)</td><td>Level tandon</td><td><span class="lencana" id="sehat-sonar" data-status="kosong">—</span></td></tr>
                   <tr><td>DS18B20</td><td>Suhu air</td><td><span class="lencana" id="sehat-ds18b20" data-status="kosong">—</span></td></tr>
                   <tr><td>TDS (SEN0244)</td><td>Nutrisi</td><td><span class="lencana" id="sehat-tds" data-status="kosong">—</span></td></tr>
                   <tr><td>DHT22</td><td>Udara, hanya informasi</td><td><span class="lencana" id="sehat-dht" data-status="kosong">—</span></td></tr>
@@ -299,7 +299,7 @@
               <li>Saat tombol pompa ditekan, website mengirim perintah bernomor. Alat memeriksa pengaman, menjalankan atau menolak, lalu membalas. Halaman menampilkan balasan itu.</li>
             </ol>
             <p>Broker yang dipakai adalah broker publik tanpa kata sandi. Siapa pun yang tahu alamat pesannya bisa membaca data dan mengirim perintah, tetapi pengaman pompa tetap diputuskan oleh alat.</p>
-            <p class="alert alert-netral"><span><b>Status 15 Desember 2026:</b> diuji dengan firmware asli di simulasi Wokwi. Belum diuji dengan alat asli.</span></p>
+            <p class="alert alert-netral"><span><b>Status 23 Desember 2026:</b> sensor, LCD, relay, dan website sudah bekerja bersama di alat asli. Pompa dan catu 12 V belum diuji.</span></p>
             <p>
               <a href="https://github.com/Zendin110206/hydrosense" target="_blank" rel="noopener">Kode dan dokumentasi di GitHub</a> ·
               <a href="https://github.com/Zendin110206/hydrosense/blob/main/docs/web-dashboard.id.md" target="_blank" rel="noopener">Panduan dashboard</a>

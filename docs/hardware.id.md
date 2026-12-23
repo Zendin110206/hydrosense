@@ -118,9 +118,10 @@ Label header melompat dari H7 ke H9; di antaranya ada Q1, transistor buzzer. Buz
 | Sekring 5 A | Catu 12 V | Membatasi kerusakan jika terjadi korsleting. |
 | Relay OFF saat menyala | H4, H7 | Firmware menulis OFF ke kedua pin relay sebelum pin dijadikan output. |
 
-Tiga hal lain yang perlu diperhatikan:
+Empat hal lain yang perlu diperhatikan:
 
-- **Jalur LCD.** Modul LCD bekerja dengan 5 V dan bisa menarik SDA dan SCL ke 5 V. Ukur SDA ke GND saat LCD diam. Jika terbaca sekitar 5 V, lepas resistor pull-up pada modul LCD (atau pakai level shifter I2C) sebelum dipakai lama.
+- **Jalur LCD.** Modul LCD bekerja dengan 5 V dan bisa menarik SDA dan SCL ke 5 V. Ukur SDA ke GND saat LCD diam. Jika terbaca sekitar 5 V, lepas resistor pull-up pada modul LCD (atau pakai level shifter I2C) sebelum dipakai lama. Papan kami memakai level converter 4 kanal: HV di sisi 5 V bersama LCD, LV di sisi 3,3 V bersama ESP32.
+- **Sensor ultrasonik di papan kami.** Papan yang dibuat Desember 2026 memakai HC-SR04. Pin dan kodenya sama, tetapi tidak tahan air, jadi jauhkan dari percikan.
 - **Zona buta JSN-SR04T.** Sensor tidak bisa mengukur jarak yang lebih dekat dari sekitar 20–25 cm. Pasang sensor sehingga permukaan air tertinggi masih sekitar 25 cm di bawahnya; pakai braket jika tandonnya pendek.
 - **Kabel TDS.** Jauhkan kabel probe TDS dari kabel pompa supaya pembacaan tidak terganggu.
 

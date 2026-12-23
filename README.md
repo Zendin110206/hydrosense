@@ -26,12 +26,12 @@ HydroSense does not measure pH; the team checks pH and adds nutrients by hand.
 - **Sensor fault detection:** three failed readings in a row mark a sensor as failed. That means SENSOR ERROR for the level, water temperature and TDS sensors, and only a warning for the DHT22. A failed level sensor stops both pumps.
 - **Wokwi simulation** of the same firmware.
 
-## Project status (15 December 2026)
+## Project status (23 December 2026)
 
 - **Compiled:** all three sketches, for ESP32 Dev Module and DOIT ESP32 DEVKIT V1 with pinned versions, locally and in CI.
 - **Simulated:** Wokwi scenarios A–H on 12 December 2026 ([results](docs/testing.md)).
-- **Not yet tested on hardware.** The board is soldered; the on-site tests U1–U15 are planned.
-- **Website:** built in [`web/`](web/) and tested in a browser on 15 December 2026 with the firmware in the Wokwi simulation and with test messages; not yet with the real device. The history needs the Google Sheet, which is not set up yet. Address once published: https://zendin110206.github.io/hydrosense/. Guide: [docs/web-dashboard.md](docs/web-dashboard.md).
+- **First run on the real board:** on 23 December 2026, on USB power, the sensors, LCD, alarms, relays, WiFi and website worked together ([results](docs/testing.md#first-run-on-the-real-board-23-december-2026)). The pumps, the 12 V supply and the tests U1–U15 are still open.
+- **Website:** built in [`web/`](web/) and tested in a browser on 15 December 2026 with the firmware in the Wokwi simulation and with test messages, and on 23 December 2026 with the real device. The history needs the Google Sheet, which is not set up yet. Address once published: https://zendin110206.github.io/hydrosense/. Guide: [docs/web-dashboard.md](docs/web-dashboard.md).
 
 ## Hardware at a glance
 

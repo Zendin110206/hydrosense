@@ -9,9 +9,10 @@ What has been checked, how, and what is still open. Compiled and simulated is no
 | Compile: three sketches for two boards with pinned versions | passing, locally and in CI on every pull request | 13 December 2026 |
 | Wokwi simulation of the firmware, scenarios A–H | as expected (below) | 12 December 2026 |
 | Proposal simulation scenarios S1–S9 | as expected, with the earlier simulation sketch | 21 November 2026 |
-| Hardware tests U1–U15 | **not yet tested** | planned on site |
+| First run on the real board, USB power, no pumps | works ([below](#first-run-on-the-real-board-23-december-2026)) | 23 December 2026 |
+| Hardware tests U1–U15 | **not yet run** | planned with the pumps and the tank |
 | Google Sheets end to end | **not tested**: the simulator cannot reach Google | with the device (U13) |
-| Web dashboard in a browser: Wokwi firmware, test messages, five widths, PWA | as expected ([below](#web-dashboard)); not yet with the real device | 15 December 2026 |
+| Web dashboard in a browser: Wokwi firmware, test messages, five widths, PWA | as expected ([below](#web-dashboard)) | 15 December 2026 |
 
 ## Compile
 
@@ -82,11 +83,33 @@ Tested on 15 December 2026 in Chrome on the development laptop, against the publ
 | PWA | Chrome on `localhost` | manifest and icons valid; service worker active; the page opens from the cache with the server stopped |
 | Apps Script read action | Logic test with stand-ins for the Google services | 14 of 14 checks; a test on Google waits for the sheet |
 
-Not yet: the real device, a mobile network (U9), the history with a real Google Sheet, and installing on a phone (U15).
+Not yet: remote control measured over a mobile network (U9), the history with a real Google Sheet, and installing on a phone (U15).
+
+## First run on the real board (23 December 2026)
+
+Powered from USB, without pumps, without the 12 V supply and without water in the tank. These checks show that the parts work together. They do not replace the measured tests U1–U15 below.
+
+| Part | Result |
+|---|---|
+| Green, yellow and red LED, buzzer | work |
+| DHT22 | 29.3 °C and 69 %; rises to 30.7 °C and 85 % when breathed on |
+| HC-SR04 | reads 4.6–231 cm and follows the object; not compared with a ruler |
+| DS18B20 | 26.4 °C; rises to 28.1 °C when held |
+| TDS | 142 mV dry, about 270 mV in drinking water; no reference meter, so `TDS_FAKTOR_KALIBRASI` stays at 1.0 |
+| LCD through a 4-channel level converter | all three pages readable |
+| Main firmware, WiFi, MQTT, website | live readings about every 5 seconds |
+| Relay modules | both click and switch from the website; tested one at a time on GPIO 25 (refill) and GPIO 23 (circulation) |
+| Level sensor out of range | SENSOR ERROR, pump output off, On rejected |
+| Website over mobile data | connects and shows live readings, tested from a laptop on a phone hotspot |
+| Running time | 1 hour 12 minutes without a restart |
+
+The board uses an **HC-SR04** instead of the JSN-SR04T from the proposal. Pins and code are the same, but the HC-SR04 is not waterproof.
+
+Still open: 12 V supply, LM2596 output, pumps, both relays connected at the same time, tank distances, and U1–U15.
 
 ## Hardware tests U1–U15
 
-From Table 7.5 of the proposal. Status on 13 December 2026: **none has been run yet.** Results will be added here, with dates, after the tests on site.
+From Table 7.5 of the proposal. Status on 23 December 2026: **none has been run as described yet.** Results will be added here, with dates, after the tests on site.
 
 | Code | Test | Method | Pass when |
 |---|---|---|---|

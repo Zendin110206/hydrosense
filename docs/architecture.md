@@ -4,7 +4,7 @@
 
 How the firmware is organized and what it does, second by second.
 
-**Status (13 December 2026):** the behavior below is taken from the code in `firmware/HydroSense/` and was checked in the Wokwi simulation ([testing](testing.md)). It has not been tested on the real device yet.
+**Status (13 December 2026):** the behavior below is taken from the code in `firmware/HydroSense/` and was checked in the Wokwi simulation ([testing](testing.md)). The first run on the real board was on 23 December 2026, without pumps.
 
 ![Block diagram: inputs, ESP32, outputs and cloud services](images/overview.webp)
 

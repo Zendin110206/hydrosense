@@ -26,12 +26,12 @@ HydroSense tidak mengukur pH; tim mengecek pH dan menambah nutrisi secara manual
 - **Deteksi sensor rusak:** tiga kali gagal berturut-turut membuat sensor dinyatakan rusak. Untuk sensor level, suhu air, dan TDS artinya SENSOR ERROR; untuk DHT22 hanya peringatan. Sensor level yang rusak mematikan kedua pompa.
 - **Simulasi Wokwi** dengan firmware yang sama.
 
-## Status proyek (15 Desember 2026)
+## Status proyek (23 Desember 2026)
 
 - **Sudah di-compile:** ketiga sketch, untuk ESP32 Dev Module dan DOIT ESP32 DEVKIT V1 dengan versi yang dikunci, di laptop dan di CI.
 - **Sudah disimulasikan:** skenario Wokwi A–H pada 12 Desember 2026 ([hasil](docs/testing.id.md)).
-- **Belum diuji di alat asli.** Papan sudah disolder; uji di lokasi U1–U15 sudah direncanakan.
-- **Website:** dibuat di [`web/`](web/) dan diuji di browser pada 15 Desember 2026 dengan firmware di simulasi Wokwi dan dengan pesan uji; belum dengan alat asli. Riwayat butuh Google Sheet, yang belum dipasang. Alamat setelah diterbitkan: https://zendin110206.github.io/hydrosense/. Panduan: [docs/web-dashboard.id.md](docs/web-dashboard.id.md).
+- **Pertama kali di papan asli:** pada 23 Desember 2026, dengan listrik USB, sensor, LCD, alarm, relay, WiFi, dan website bekerja bersama ([hasil](docs/testing.id.md#pertama-kali-di-papan-asli-23-desember-2026)). Pompa, catu 12 V, dan uji U1–U15 masih terbuka.
+- **Website:** dibuat di [`web/`](web/) dan diuji di browser pada 15 Desember 2026 dengan firmware di simulasi Wokwi dan dengan pesan uji, lalu pada 23 Desember 2026 dengan alat asli. Riwayat butuh Google Sheet, yang belum dipasang. Alamat setelah diterbitkan: https://zendin110206.github.io/hydrosense/. Panduan: [docs/web-dashboard.id.md](docs/web-dashboard.id.md).
 
 ## Perangkat keras sekilas
 
