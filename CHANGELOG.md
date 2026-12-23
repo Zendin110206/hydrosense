@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - README, contributing guide, security policy, testing, MQTT contract and Apps Script guide describe the website.
 - CI accepts the `web` scope in pull request titles.
+- The documentation and the website describe the first run on the real board, which uses an HC-SR04.
 
 ### Fixed
 

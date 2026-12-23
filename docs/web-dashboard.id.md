@@ -6,11 +6,11 @@ Dashboard HydroSense adalah halaman web yang menampilkan bacaan alat secara lang
 
 Teks di layar berbahasa Indonesia, sama seperti alat.
 
-**Status (15 Desember 2026):**
+**Status (23 Desember 2026):**
 - Sudah diuji di browser dengan broker publik sungguhan:
   - memakai firmware asli yang berjalan di simulasi Wokwi;
   - memakai pengirim uji untuk kasus yang tidak bisa dibuat simulasi.
-- Belum diuji dengan alat asli.
+- Data live dan perintah pompa bekerja dengan papan asli pada 23 Desember 2026.
 - Bagian riwayat butuh Google Sheet dan versi baru Apps Script, yang belum dipasang.
 
 Hasilnya ada di [pengujian](testing.id.md#web-dashboard).
@@ -220,5 +220,5 @@ Tata letak dan gaya komponennya mengikuti template dashboard gratis [TailAdmin](
 - **Broker publik:** broker tidak memakai kata sandi. Siapa pun yang tahu topiknya bisa membaca data dan mengirim perintah, dengan atau tanpa website ini. Aturan pengaman di ESP32 tetap memutuskan setiap perintah. Lihat [SECURITY.id.md](../SECURITY.id.md).
 - **Tanpa login:** website tidak punya akun, jadi siapa pun yang tahu alamatnya bisa memakai kontrolnya.
 - **Riwayat:** baru berfungsi setelah Google Sheet dan Apps Script dipasang, dan isinya hanya baris dari alat asli. Simulasi Wokwi tidak bisa menjangkau Google.
-- **Perangkat keras:** belum diuji dengan alat asli (uji U5, U8–U11, U15 di [pengujian](testing.id.md)).
+- **Perangkat keras:** percobaan pertama di papan asli berhasil; uji terukurnya masih terbuka (uji U5, U8–U11, U15 di [pengujian](testing.id.md)).
 - **Telegram:** peringatan dikirim oleh ESP32, bukan oleh website.

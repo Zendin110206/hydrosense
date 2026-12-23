@@ -118,9 +118,10 @@ The labels skip from H7 to H9; Q1, the buzzer transistor, sits between them. The
 | 5 A fuse | 12 V supply | Limits the damage of a short circuit. |
 | Relays OFF at start-up | H4, H7 | The firmware writes OFF to both relay pins before they become outputs. |
 
-Three more points need care:
+Four more points need care:
 
-- **LCD lines.** The LCD module runs on 5 V and may pull SDA and SCL up to 5 V. Measure SDA to GND while the LCD is idle. If it reads about 5 V, remove the pull-up resistors on the LCD module (or use an I2C level shifter) before using it for long.
+- **LCD lines.** The LCD module runs on 5 V and may pull SDA and SCL up to 5 V. Measure SDA to GND while the LCD is idle. If it reads about 5 V, remove the pull-up resistors on the LCD module (or use an I2C level shifter) before using it for long. Our board uses a 4-channel level converter: HV on the 5 V side with the LCD, LV on the 3.3 V side with the ESP32.
+- **Ultrasonic sensor on our board.** The board built in December 2026 uses an HC-SR04. Pins and code are the same, but it is not waterproof, so keep it away from splashes.
 - **JSN-SR04T blind zone.** The sensor cannot measure closer than about 20–25 cm. Mount it so that the highest water level is still about 25 cm below the sensor; use a bracket if the tank is shallow.
 - **TDS cable.** Keep the TDS probe cable away from the pump cables to reduce noise.
 

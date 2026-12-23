@@ -4,7 +4,7 @@
 
 Pesan-pesan antara alat HydroSense dan website. Website harus mengikuti halaman ini dengan tepat. Isinya ditulis dari `firmware/HydroSense/jaringan.ino` dan `pompa.ino`; jika kodenya berubah, halaman ini ikut diubah di pull request yang sama.
 
-**Status (15 Desember 2026):** pada simulasi Wokwi tanggal 12 Desember 2026, alat tersambung ke broker publik, dan perintah yang dikirim ke topik `cmd`-nya diterima dan dijalankan (log Serial). Pada 15 Desember 2026 [dashboard web](web-dashboard.id.md) diuji terhadap kontrak ini dengan firmware di Wokwi dan dengan pesan uji (lihat [pengujian](testing.id.md#web-dashboard)). Belum diuji dengan alat asli.
+**Status (15 Desember 2026):** pada simulasi Wokwi tanggal 12 Desember 2026, alat tersambung ke broker publik, dan perintah yang dikirim ke topik `cmd`-nya diterima dan dijalankan (log Serial). Pada 15 Desember 2026 [dashboard web](web-dashboard.id.md) diuji terhadap kontrak ini dengan firmware di Wokwi dan dengan pesan uji (lihat [pengujian](testing.id.md#web-dashboard)). Pada 23 Desember 2026 papan asli memakai topik yang sama dengan website.
 
 ## Broker
 

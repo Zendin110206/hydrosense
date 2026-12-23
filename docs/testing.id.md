@@ -9,9 +9,10 @@ Apa yang sudah dicek, bagaimana caranya, dan apa yang masih terbuka. Berhasil di
 | Compile: tiga sketch untuk dua board dengan versi yang dikunci | lolos, di laptop dan di CI pada setiap pull request | 13 Desember 2026 |
 | Simulasi Wokwi firmware, skenario A–H | sesuai harapan (di bawah) | 12 Desember 2026 |
 | Skenario simulasi proposal S1–S9 | sesuai harapan, dengan sketch simulasi versi sebelumnya | 21 November 2026 |
-| Uji perangkat keras U1–U15 | **belum diuji** | direncanakan di lokasi |
+| Pertama kali di papan asli, listrik USB, tanpa pompa | bekerja ([di bawah](#pertama-kali-di-papan-asli-23-desember-2026)) | 23 Desember 2026 |
+| Uji perangkat keras U1–U15 | **belum dijalankan** | direncanakan bersama pompa dan tandon |
 | Google Sheets dari ujung ke ujung | **belum diuji**: simulator tidak bisa menjangkau Google | bersama alat (U13) |
-| Dashboard web di browser: firmware Wokwi, pesan uji, lima lebar layar, PWA | sesuai harapan ([di bawah](#web-dashboard)); belum dengan alat asli | 15 Desember 2026 |
+| Dashboard web di browser: firmware Wokwi, pesan uji, lima lebar layar, PWA | sesuai harapan ([di bawah](#web-dashboard)) | 15 Desember 2026 |
 
 ## Compile
 
@@ -82,11 +83,33 @@ Diuji pada 15 Desember 2026 di Chrome di laptop pengembangan, dengan broker publ
 | PWA | Chrome di `localhost` | manifest dan ikon valid; service worker aktif; halaman terbuka dari cache saat server dimatikan |
 | Aksi baca Apps Script | Uji logika dengan tiruan layanan Google | 14 dari 14 lolos; uji di Google menunggu sheet-nya dibuat |
 
-Belum: alat asli, jaringan seluler (U9), riwayat dengan Google Sheet sungguhan, dan pemasangan di HP (U15).
+Belum: kontrol lewat jaringan seluler yang diukur (U9), riwayat dengan Google Sheet sungguhan, dan pemasangan di HP (U15).
+
+## Pertama kali di papan asli (23 Desember 2026)
+
+Listrik dari USB, tanpa pompa, tanpa catu 12 V, dan tanpa air di tandon. Pemeriksaan ini menunjukkan bahwa bagian-bagiannya bekerja bersama, tetapi tidak menggantikan uji terukur U1–U15 di bawah.
+
+| Bagian | Hasil |
+|---|---|
+| LED hijau, kuning, merah, dan buzzer | bekerja |
+| DHT22 | 29,3 °C dan 69 %; naik menjadi 30,7 °C dan 85 % saat diembus |
+| HC-SR04 | membaca 4,6–231 cm dan mengikuti benda; belum dibandingkan dengan penggaris |
+| DS18B20 | 26,4 °C; naik menjadi 28,1 °C saat digenggam |
+| TDS | 142 mV kering, sekitar 270 mV di air minum; tidak ada alat acuan, jadi `TDS_FAKTOR_KALIBRASI` tetap 1.0 |
+| LCD lewat level converter 4 kanal | ketiga halaman terbaca |
+| Firmware utama, WiFi, MQTT, website | data live sekitar tiap 5 detik |
+| Modul relay | keduanya klik dan bisa diatur dari website; diuji bergantian di GPIO 25 (isi ulang) dan GPIO 23 (sirkulasi) |
+| Sensor level di luar rentang | SENSOR ERROR, keluaran pompa mati, On ditolak |
+| Website lewat data seluler | tersambung dan menampilkan data live, diuji dari laptop lewat hotspot HP |
+| Lama menyala | 1 jam 12 menit tanpa restart |
+
+Papan ini memakai **HC-SR04**, bukan JSN-SR04T seperti di proposal. Pin dan kodenya sama, tetapi HC-SR04 tidak tahan air.
+
+Masih terbuka: catu 12 V, keluaran LM2596, pompa, kedua relay terpasang bersamaan, jarak tandon, dan U1–U15.
 
 ## Uji perangkat keras U1–U15
 
-Dari Tabel 7.5 proposal. Status per 13 Desember 2026: **belum ada yang dijalankan.** Hasilnya akan ditambahkan di sini, lengkap dengan tanggal, setelah pengujian di lokasi.
+Dari Tabel 7.5 proposal. Status per 23 Desember 2026: **belum ada yang dijalankan sesuai cara ini.** Hasilnya akan ditambahkan di sini, lengkap dengan tanggal, setelah pengujian di lokasi.
 
 | Kode | Uji | Cara | Berhasil jika |
 |---|---|---|---|
