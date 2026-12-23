@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - The website now connects over mobile data. It uses `mqtt-dashboard.com`, an IPv4-only name for the same HiveMQ broker; the firmware is unchanged.
+- LCD: the display is set up again when it is reconnected, and a missing LCD no longer slows down the sensors and pumps.
+- LCD: the pump modes on the third page line up.
 
 ## [0.1.0] - 2026-12-13
 
