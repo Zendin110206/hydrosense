@@ -11,9 +11,11 @@ Pesan-pesan antara alat HydroSense dan website. Website harus mengikuti halaman 
 | | Alat (ESP32) | Website |
 |---|---|---|
 | Broker | `broker.hivemq.com` (publik) | sama |
-| Koneksi | MQTT lewat TCP, port 1883, tanpa TLS | MQTT lewat WebSocket aman: `wss://broker.hivemq.com:8884/mqtt` |
+| Koneksi | MQTT lewat TCP, port 1883, tanpa TLS | MQTT lewat WebSocket aman: `wss://mqtt-dashboard.com:8884/mqtt` |
 | Login | tidak ada | tidak ada |
 | Client ID | `<DEVICE_ID>-<angka hex dari MAC pabrik chip>` | ID unik lain apa pun |
+
+`mqtt-dashboard.com` adalah nama lain untuk server HiveMQ yang sama, tetapi hanya punya alamat IPv4. Lewat data seluler (diuji 23 Desember 2026), alamat IPv6 `broker.hivemq.com` terputus saat TLS dimulai, sehingga website tidak bisa tersambung.
 
 Dua klien dengan client ID yang sama akan saling memutus, jadi website tidak boleh memakai ID milik alat.
 

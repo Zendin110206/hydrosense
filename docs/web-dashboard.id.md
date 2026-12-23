@@ -54,7 +54,7 @@ sequenceDiagram
 {"t_udara":28.4,"rh":71,"t_air":24.0,"tds":682,"tds_mv":1658,"tds_estimasi":0,"level":71,"jarak_cm":12.2,"st":{"tds":0,"suhu":0,"level":0,"total":0},"err":{"sonar":0,"ds18b20":0,"tds":0,"dht":0},"pompa_sir":1,"pompa_isi":0,"mode_sir":0,"mode_isi":0,"isi_gagal":0,"uptime":125}
 ```
 
-**Langkah 2. Website tersambung ke broker.** `mulaiKoneksi()` di [`web/js/koneksi.js`](../web/js/koneksi.js) memakai pustaka MQTT.js. Browser wajib memakai WebSocket aman (`wss://broker.hivemq.com:8884/mqtt`) dan memakai ID klien sendiri, tidak pernah ID alat:
+**Langkah 2. Website tersambung ke broker.** `mulaiKoneksi()` di [`web/js/koneksi.js`](../web/js/koneksi.js) memakai pustaka MQTT.js. Browser wajib memakai WebSocket aman (`wss://mqtt-dashboard.com:8884/mqtt`) dan memakai ID klien sendiri, tidak pernah ID alat:
 
 ```js
 klien = mqtt.connect(PENGATURAN.alamatBroker, {

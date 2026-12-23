@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - README, contributing guide, security policy, testing, MQTT contract and Apps Script guide describe the website.
 - CI accepts the `web` scope in pull request titles.
 
+### Fixed
+
+- The website now connects over mobile data. It uses `mqtt-dashboard.com`, an IPv4-only name for the same HiveMQ broker; the firmware is unchanged.
+
 ## [0.1.0] - 2026-12-13
 
 Pre-release: compiled and simulated, not yet tested on hardware.
