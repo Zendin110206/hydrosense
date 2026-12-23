@@ -101,6 +101,8 @@ Listrik dari USB, tanpa pompa, tanpa catu 12 V, dan tanpa air di tandon. Pemerik
 | Modul relay | keduanya klik dan bisa diatur dari website; diuji bergantian di GPIO 25 (isi ulang) dan GPIO 23 (sirkulasi) |
 | Sensor level di luar rentang | SENSOR ERROR, keluaran pompa mati, On ditolak |
 | Website lewat data seluler | tersambung dan menampilkan data live, diuji dari laptop lewat hotspot HP |
+| WiFi cadangan | 6 dari 6 nyala ulang memakai jaringan utama; saat jaringan utama tidak ada, 3 dari 3 nyala ulang pindah ke hotspot HP setelah 15 detik |
+| Perintah lewat data seluler | perintah yang diterima dan ditolak dijawab dalam 0,7 detik, diuji dari laptop lewat hotspot HP |
 | Lama menyala | 1 jam 12 menit tanpa restart |
 
 Papan ini memakai **HC-SR04**, bukan JSN-SR04T seperti di proposal. Pin dan kodenya sama, tetapi HC-SR04 tidak tahan air.
