@@ -17,9 +17,20 @@
 const NAMA_SHEET = 'Data';
 const KOLOM = ['waktu', 'id', 'tds', 't_air', 'level', 't_udara', 'rh', 'status',
                'pompa_sir', 'pompa_isi', 'isi_gagal', 'tds_estimasi'];
+const KOLOM_ANGKA = new Set(['tds', 't_air', 'level', 't_udara', 'rh',
+                             'pompa_sir', 'pompa_isi', 'isi_gagal', 'tds_estimasi']);
+
+function keAngka(nilai) {
+  if (typeof nilai === 'number') return Number.isFinite(nilai) ? nilai : null;
+  if (nilai === null || nilai === undefined) return null;
+  const teks = String(nilai).trim().replace(',', '.');
+  if (teks === '') return null;
+  const angka = Number(teks);
+  return Number.isFinite(angka) ? angka : null;
+}
 
 function doGet(e) {
-  const p = e.parameter;
+  const p = (e && e.parameter) || {};
   if (p.aksi === 'riwayat') {
     return bacaRiwayat(p.id, Number(p.jam) || 24);
   }
@@ -31,7 +42,12 @@ function doGet(e) {
 
   const sheet = ambilSheet();
   const baris = KOLOM.map(function (nama) {
-    return nama === 'waktu' ? new Date() : (p[nama] || '');
+    if (nama === 'waktu') return new Date();
+    if (KOLOM_ANGKA.has(nama)) {
+      const angka = keAngka(p[nama]);
+      return angka === null ? '' : angka;
+    }
+    return p[nama] || '';
   });
   sheet.appendRow(baris);
   return ContentService.createTextOutput('OK');
@@ -54,7 +70,13 @@ function bacaRiwayat(id, jam) {
       if (isi[1] !== id || !(waktu >= batas)) return;
       const satu = {};
       KOLOM.forEach(function (nama, i) {
-        satu[nama] = nama === 'waktu' ? new Date(waktu).toISOString() : (isi[i] === '' ? null : isi[i]);
+        if (nama === 'waktu') {
+          satu[nama] = new Date(waktu).toISOString();
+        } else if (KOLOM_ANGKA.has(nama)) {
+          satu[nama] = keAngka(isi[i]);
+        } else {
+          satu[nama] = isi[i] === '' ? null : isi[i];
+        }
       });
       baris.push(satu);
     });
