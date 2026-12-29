@@ -106,14 +106,15 @@ function gambar(isi) {
   const warna = getComputedStyle(document.documentElement).getPropertyValue(seri.warna).trim();
   const panjangRentang = isi === live ? 'jam' : 'tanggal';
 
+  const nilai = isi[isi.seri].filter((n) => n !== null);
+
   isi.grafik.data.labels = isi.waktu.map((w) => labelWaktu(w, panjangRentang));
   isi.grafik.data.datasets[0].data = isi[isi.seri];
   isi.grafik.data.datasets[0].label = seri.nama + ' (' + seri.satuan + ')';
   isi.grafik.data.datasets[0].borderColor = warna;
   isi.grafik.data.datasets[0].backgroundColor = isianGradasi(warna);
+  isi.grafik.data.datasets[0].pointRadius = nilai.length === 1 ? 3 : 0;
   isi.grafik.update();
-
-  const nilai = isi[isi.seri].filter((n) => n !== null);
   const teks = document.getElementById(isi.teks);
   if (nilai.length === 0) {
     teks.textContent = isi === live ? 'Grafik muncul setelah data pertama tiba.' : '';
