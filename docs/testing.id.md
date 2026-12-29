@@ -11,7 +11,7 @@ Apa yang sudah dicek, bagaimana caranya, dan apa yang masih terbuka. Berhasil di
 | Skenario simulasi proposal S1–S9 | sesuai harapan, dengan sketch simulasi versi sebelumnya | 21 November 2026 |
 | Pertama kali di papan asli, listrik USB, tanpa pompa | bekerja ([di bawah](#pertama-kali-di-papan-asli-23-desember-2026)) | 23 Desember 2026 |
 | Uji perangkat keras U1–U15 | **belum dijalankan** | direncanakan bersama pompa dan tandon |
-| Google Sheets dari ujung ke ujung | **belum diuji**: simulator tidak bisa menjangkau Google | bersama alat (U13) |
+| Web app Google Sheets dan riwayat dashboard | terpasang; tulis (`OK`), tolak (`DITOLAK`), baca JSON, dan grafik/CSV di browser terverifikasi; pencatatan ESP32 60 menit masih terbuka (U13) | 29 Desember 2026 |
 | Dashboard web di browser: firmware Wokwi, pesan uji, lima lebar layar, PWA | sesuai harapan ([di bawah](#web-dashboard)) | 15 Desember 2026 |
 
 ## Compile
@@ -81,9 +81,9 @@ Diuji pada 15 Desember 2026 di Chrome di laptop pengembangan, dengan broker publ
 | Lebar 1440, 1024, 820, 390, dan 360 px | Browser | tidak bisa digeser ke samping; target sentuh minimal 44 px di HP; menu bisa dipakai dengan sentuhan dan keyboard |
 | Aksesibilitas | Browser | satu `h1`, landmark, label di setiap kontrol, hasil perintah diumumkan, kontras teks terukur minimal 4,5 : 1 |
 | PWA | Chrome di `localhost` | manifest dan ikon valid; service worker aktif; halaman terbuka dari cache saat server dimatikan |
-| Aksi baca Apps Script | Uji logika dengan tiruan layanan Google | 14 dari 14 lolos; uji di Google menunggu sheet-nya dibuat |
+| Aksi baca Apps Script | Google Sheet asli + dashboard web di browser (serta uji logika sebelumnya 14/14) | mengembalikan JSON dengan nilai numerik; grafik tampilkan TDS, suhu air, dan level; unduh CSV aktif |
 
-Belum: kontrol lewat jaringan seluler yang diukur (U9), riwayat dengan Google Sheet sungguhan, dan pemasangan di HP (U15).
+Belum: kontrol lewat jaringan seluler yang diukur (U9), pencatatan berkelanjutan dari ESP32 ke Google Sheets (U13), dan pemasangan di HP (U15).
 
 ## Pertama kali di papan asli (23 Desember 2026)
 

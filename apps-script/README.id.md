@@ -4,9 +4,7 @@
 
 [`Code.gs`](Code.gs) adalah web app kecil di Google Apps Script. Setiap 60 detik ESP32 mengirim satu baris data ke sana, lalu skrip menambahkannya ke Google Sheets. Riwayat tetap tercatat walaupun website sedang tidak dibuka siapa pun.
 
-**Status (13 Desember 2026):** belum diuji dari ujung ke ujung. Simulator Wokwi tidak bisa menjangkau server Google mana pun, jadi uji pertama dilakukan dengan alat asli (uji U13 di [pengujian](../docs/testing.id.md)).
-
-**Status (15 Desember 2026):** aksi baca untuk website sudah ditambahkan dan lolos uji logika dengan tiruan layanan Google (14 dari 14). Belum dijalankan di Google, karena sheet dan web app-nya belum dipasang.
+**Status (29 Desember 2026):** sudah dipasang di Google Sheets dan dihubungkan ke dashboard web. Sudah diverifikasi langsung: tulis dengan token (`OK`), penolakan tanpa token (`DITOLAK`), dan baca JSON (`aksi=riwayat`) dari dashboard web di browser. Pencatatan berkelanjutan dari ESP32 masih menunggu uji U13 di [pengujian](../docs/testing.id.md).
 
 ## Cara kerja
 

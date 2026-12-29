@@ -6,12 +6,12 @@ Dashboard HydroSense adalah halaman web yang menampilkan bacaan alat secara lang
 
 Teks di layar berbahasa Indonesia, sama seperti alat.
 
-**Status (23 Desember 2026):**
+**Status (29 Desember 2026):**
 - Sudah diuji di browser dengan broker publik sungguhan:
   - memakai firmware asli yang berjalan di simulasi Wokwi;
   - memakai pengirim uji untuk kasus yang tidak bisa dibuat simulasi.
 - Data live dan perintah pompa bekerja dengan papan asli pada 23 Desember 2026.
-- Bagian riwayat butuh Google Sheet dan versi baru Apps Script, yang belum dipasang.
+- Google Sheet dan web app Apps Script sudah dipasang dan terhubung; pembacaan riwayat dan ekspor CSV bekerja di browser pada 29 Desember 2026 (pencatatan berkelanjutan dari ESP32 masih terbuka pada uji U13).
 
 Hasilnya ada di [pengujian](testing.id.md#web-dashboard).
 

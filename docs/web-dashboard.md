@@ -6,12 +6,12 @@ The HydroSense dashboard is a web page that shows the device's readings live and
 
 The screen text is in Indonesian, like the device.
 
-**Status (23 December 2026):**
+**Status (29 December 2026):**
 - Tested in a browser against the real public broker:
   - with the real firmware running in the Wokwi simulation;
   - with a test sender for the cases the simulation cannot produce.
 - Live readings and pump commands worked with the real board on 23 December 2026.
-- The history section needs the Google Sheet and the new Apps Script version, which are not set up yet.
+- The Google Sheet and Apps Script web app are set up and connected; reading history and CSV export worked in a browser on 29 December 2026 (continuous logging from the ESP32 is still open under test U13).
 
 Results are in [testing](testing.md#web-dashboard).
 

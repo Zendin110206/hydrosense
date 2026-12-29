@@ -4,9 +4,7 @@
 
 [`Code.gs`](Code.gs) is a small Google Apps Script web app. Every 60 seconds the ESP32 sends one row of readings to it, and the script appends the row to a Google Sheet. The sheet keeps the history even when nobody has the website open.
 
-**Status (13 December 2026):** not tested end to end. The Wokwi simulator could not reach any Google server, so the first real test happens with the device (test U13 in [testing](../docs/testing.md)).
-
-**Status (15 December 2026):** the read action for the website was added and passed a logic test with stand-ins for the Google services (14 of 14 checks). It has not run on Google yet, because the sheet and the web app are not set up.
+**Status (29 December 2026):** deployed on Google Sheets and connected to the web dashboard. Verified live: write with token (`OK`), rejection without token (`DITOLAK`), and read JSON (`aksi=riwayat`) from the web dashboard in a browser. Continuous logging from the ESP32 still waits for test U13 in [testing](../docs/testing.md).
 
 ## How it works
 
