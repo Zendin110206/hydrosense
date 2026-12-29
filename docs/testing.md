@@ -11,7 +11,7 @@ What has been checked, how, and what is still open. Compiled and simulated is no
 | Proposal simulation scenarios S1–S9 | as expected, with the earlier simulation sketch | 21 November 2026 |
 | First run on the real board, USB power, no pumps | works ([below](#first-run-on-the-real-board-23-december-2026)) | 23 December 2026 |
 | Hardware tests U1–U15 | **not yet run** | planned with the pumps and the tank |
-| Google Sheets end to end | **not tested**: the simulator cannot reach Google | with the device (U13) |
+| Google Sheets web app and dashboard history | deployed; write (`OK`), reject (`DITOLAK`), read JSON and browser chart/CSV verified; ESP32 60-minute logging still open (U13) | 29 December 2026 |
 | Web dashboard in a browser: Wokwi firmware, test messages, five widths, PWA | as expected ([below](#web-dashboard)) | 15 December 2026 |
 
 ## Compile
@@ -81,9 +81,9 @@ Tested on 15 December 2026 in Chrome on the development laptop, against the publ
 | Widths 1440, 1024, 820, 390 and 360 px | Browser | no sideways scrolling; touch targets at least 44 px on phones; the menu works with touch and keyboard |
 | Accessibility | Browser | one `h1`, landmarks, labels on every control, announced results, measured text contrast at least 4.5 : 1 |
 | PWA | Chrome on `localhost` | manifest and icons valid; service worker active; the page opens from the cache with the server stopped |
-| Apps Script read action | Logic test with stand-ins for the Google services | 14 of 14 checks; a test on Google waits for the sheet |
+| Apps Script read action | Live Google Sheet + web dashboard in browser (plus earlier 14/14 logic checks) | returns JSON with numeric values; chart renders TDS, water temp and level; CSV download enabled |
 
-Not yet: remote control measured over a mobile network (U9), the history with a real Google Sheet, and installing on a phone (U15).
+Not yet: remote control measured over a mobile network (U9), continuous ESP32 logging to Google Sheets (U13), and installing on a phone (U15).
 
 ## First run on the real board (23 December 2026)
 

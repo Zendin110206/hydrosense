@@ -26,7 +26,7 @@ export const PENGATURAN = {
   // Riwayat dari Google Sheets: alamat web app Apps Script (berakhiran /exec).
   // Alamat ini publik dan hanya untuk MEMBACA. Menulis ke sheet tetap butuh token
   // yang hanya diketahui alat. Kosong = riwayat belum dipasang.
-  alamatSheets: '',
+  alamatSheets: 'https://script.google.com/macros/s/AKfycbykEUPPfvKdMf1X_RHOi2Ksj3kdNRIOK69BARX7Y92jjJhRtUSUlpVh9dRdVoMtusqa/exec',
   jamRiwayatAwal: 24,        // pilihan 6, 24, dan 72 jam ada di index.html
 
   // Grafik live: 120 titik x 5 detik = 10 menit terakhir
